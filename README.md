@@ -21,8 +21,8 @@
 
 ## Download
 
-Open [**SRoli Download Preview**](https://github.com/merchbysroli-tech/SRoli-Download/releases) and expand **Assets**.
-The 0.6.1 draft requires write access. Package names start with `SRoliDownload-0.6.1-`.
+Open [**SRoli Download Preview**](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1) and expand **Assets**.
+Package names start with `SRoliDownload-0.6.1-`.
 
 | System | Package and installation |
 | --- | --- |

@@ -7,8 +7,8 @@ or [build for Linux](#on-linux). The [screenshot gallery](screenshots.md) shows 
 
 ## Choose a download
 
-Open [SRoli Download releases](https://github.com/merchbysroli-tech/SRoli-Download/releases)
-and expand **Assets** under **SRoli Download Preview**. Drafts require write access to the repository.
+Open [SRoli Download Preview](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1)
+and expand **Assets**.
 For the current preview, replace `<version>` below with `0.6.1`.
 
 | System | Package |
