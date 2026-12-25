@@ -62,24 +62,32 @@ jobs:
 
   macos:
     if: inputs.platforms == 'windows-macos' || inputs.platforms == 'macos' || inputs.platforms == 'all'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            target: aarch64-apple-darwin
+          - arch: x86_64
+            target: x86_64-apple-darwin
     runs-on: macos-15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Build Apple Silicon and Intel disk images
-        run: bash tools/installer/build-macos.sh
-      - name: Check the native preview and disk images
+      - name: Build the macOS disk image
+        run: bash tools/installer/build-macos.sh --arch ${{ matrix.arch }}
+      - name: Check the executable architecture and disk image
         run: |
-          target/aarch64-apple-darwin/release/srolidownload-mcp --version
+          lipo -verify_arch ${{ matrix.arch }} target/${{ matrix.target }}/release/srolidownload
           for image in target/dist/*.dmg; do
             hdiutil verify "$image"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: SRoliDownload-preview-macos
+          name: SRoliDownload-preview-macos-${{ matrix.arch }}
           path: |
-            target/dist/SRoliDownload-*-macos-*.dmg
+            target/dist/SRoliDownload-*-macos-${{ matrix.arch }}.dmg
             target/dist/SHA256SUMS-macos.txt
           if-no-files-found: error
 

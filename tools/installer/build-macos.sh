@@ -11,7 +11,7 @@
 # MDM_NOTARY_PROFILE=<name> (a `xcrun notarytool store-credentials` profile) also has Apple notarize
 # the app and the .dmg: Safari ignores a Developer ID extension that isn't.
 # Needs: macOS with Xcode's command line tools (swiftc), rustup, pwsh (the extension).
-#   tools/installer/build-macos.sh [--no-build]
+#   tools/installer/build-macos.sh [--no-build] [--arch arm64|x86_64]
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 dist="$root/target/dist"
@@ -26,7 +26,22 @@ programs=(srolidownload srolidownload-nmhost srolidownload-cli srolidownload-mcp
 # Rust's target and the processor's name in the release files (as macOS calls it), with ':'.
 targets=(aarch64-apple-darwin:arm64 x86_64-apple-darwin:x86_64)
 
-if [ "${1:-}" != "--no-build" ]; then
+build=true
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --no-build) build=false; shift ;;
+    --arch)
+      case "${2:-}" in
+        arm64) targets=(aarch64-apple-darwin:arm64) ;;
+        x86_64) targets=(x86_64-apple-darwin:x86_64) ;;
+        *) echo "expected --arch arm64 or x86_64" >&2; exit 2 ;;
+      esac
+      shift 2 ;;
+    *) echo "unknown option: $1" >&2; exit 2 ;;
+  esac
+done
+
+if "$build"; then
   for pair in "${targets[@]}"; do
     t="${pair%%:*}"
     rustup target add "$t"

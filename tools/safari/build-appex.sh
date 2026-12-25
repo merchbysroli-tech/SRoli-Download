@@ -21,6 +21,7 @@ min_macos="${target##*macos}"
 short="$(python3 "$here/../release/version.py" get base --of "$version")"
 build="$(python3 "$here/../release/version.py" get apple --of "$version")"
 bundle_id="io.github.merchbysroli.srolidownload.safari"
+executable=SRoliDownloadExtension
 appex="$app/Contents/PlugIns/SRoli Download.appex"
 
 # A real identity: the hardened runtime and Apple's timestamp, which notarization asks for.
@@ -32,12 +33,12 @@ mkdir -p "$appex/Contents/MacOS" "$appex/Contents/Resources"
 
 # -e _NSExtensionMain: an app extension starts in the system's extension host, not in main().
 xcrun swiftc -O -parse-as-library -application-extension \
-  -module-name SRoliDownloadExtension -target "$target" \
+  -module-name "$executable" -target "$target" \
   -framework SafariServices -Xlinker -e -Xlinker _NSExtensionMain \
-  -o "$appex/Contents/MacOS/SRoliDownloadExtension" \
+  -o "$appex/Contents/MacOS/$executable" \
   "$here/SafariWebExtensionHandler.swift"
 
-sed -e "s|@BUNDLE_ID@|$bundle_id|" -e "s|@VERSION@|$short|" -e "s|@BUILD@|$build|" -e "s|@MIN_MACOS@|$min_macos|" \
+sed -e "s|@EXECUTABLE@|$executable|" -e "s|@BUNDLE_ID@|$bundle_id|" -e "s|@VERSION@|$short|" -e "s|@BUILD@|$build|" -e "s|@MIN_MACOS@|$min_macos|" \
   "$here/Info.plist.in" > "$appex/Contents/Info.plist"
 cp -R "$ext/." "$appex/Contents/Resources/"
 cp "$helper" "$appex/Contents/MacOS/srolidownload-nmhost"
