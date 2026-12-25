@@ -79,7 +79,7 @@ jobs:
         run: bash tools/installer/build-macos.sh --arch ${{ matrix.arch }}
       - name: Check the executable architecture and disk image
         run: |
-          lipo -verify_arch ${{ matrix.arch }} target/${{ matrix.target }}/release/srolidownload
+          lipo "target/${{ matrix.target }}/release/srolidownload" -verify_arch ${{ matrix.arch }}
           for image in target/dist/*.dmg; do
             hdiutil verify "$image"
           done
