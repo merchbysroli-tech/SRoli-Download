@@ -1,0 +1,53 @@
+name: Attach desktop preview to release draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Successful desktop preview run ID
+        type: string
+        required: true
+      draft_tag:
+        description: Tag of the existing preview draft
+        type: string
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_RUN: ${{ inputs.build_run }}
+      DRAFT_TAG: ${{ inputs.draft_tag }}
+    steps:
+      - name: Verify the build and release draft
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          [[ "$DRAFT_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN"             --jq '.path == ".github/workflows/preview.yml" and .head_branch == "main" and .conclusion == "success"' |
+            grep -qx true
+          gh release view "$DRAFT_TAG" --repo "$GITHUB_REPOSITORY"             --json isDraft,isPrerelease --jq '.isDraft and .isPrerelease' | grep -qx true
+      - name: Download and verify the packages
+        run: |
+          set -euo pipefail
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY"             --name SRoliDownload-preview-windows-x64 --dir windows
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY"             --name SRoliDownload-preview-macos --dir macos
+          (
+            cd windows
+            mkdir -p ../packages
+            sha256sum -c --ignore-missing SHA256SUMS.txt
+            cp SRoliDownload-*-setup.exe SRoliDownload-*-portable.zip ../packages/
+            sha256sum SRoliDownload-*-setup.exe SRoliDownload-*-portable.zip > ../packages/SHA256SUMS-windows.txt
+          )
+          (
+            cd macos
+            sha256sum -c SHA256SUMS-macos.txt
+            cp SRoliDownload-*-macos-arm64.dmg SRoliDownload-*-macos-x86_64.dmg SHA256SUMS-macos.txt ../packages/
+          )
+      - name: Attach the verified files to the draft
+        run: gh release upload "$DRAFT_TAG" --repo "$GITHUB_REPOSITORY" packages/*
