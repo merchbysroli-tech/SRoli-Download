@@ -1737,7 +1737,7 @@ mod tests {
             block,
             program: program.into(),
         };
-        let path = r"c:\program files\mister download manager\SRoliDownload.exe";
+        let path = r"c:\program files\sroli download\SRoliDownload.exe";
         assert!(blocks_program(&rule(path, true, true, true), exe));
         assert!(!blocks_program(&rule(path, false, true, true), exe));
         assert!(!blocks_program(&rule(path, true, false, true), exe));

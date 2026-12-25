@@ -1,6 +1,6 @@
 {
-  "name": "Mister Download Manager",
-  "short_name": "MDM",
+  "name": "SRoli Download",
+  "short_name": "SRoli",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
