@@ -4140,7 +4140,7 @@ msgid "Downloads complete"
 msgstr "ดาวน์โหลดเสร็จสิ้น"
 
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 msgid "Downloads files, videos and torrents"
 msgstr "ดาวน์โหลดไฟล์ วิดีโอ และทอร์เรนต์"
 

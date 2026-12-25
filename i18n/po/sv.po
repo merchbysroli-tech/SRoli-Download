@@ -4218,7 +4218,7 @@ msgid "Downloads complete"
 msgstr "Hämtningar slutförda"
 
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 msgid "Downloads files, videos and torrents"
 msgstr "Laddar ned filer, videor och torrents"
 

@@ -70,7 +70,6 @@ I18N = ROOT / "i18n"
 PO_DIR = I18N / "po"
 POT = PO_DIR / "mdm.pot"
 PLURALS = ("@plural", "@msgplural")
-WEBLATE = "https://hosted.weblate.org/projects/mister-download-manager/"
 # Where babel's CLDR is older than craft-i18n's (translate.py's NEWER_CLDR).
 PLURAL_FORMS = {"kok": "nplurals=2; plural=(n != 1);"}
 ID_NOTE = "#. this language's own name, as its speakers write it (the language menu shows it)"
@@ -354,8 +353,7 @@ def render_po(code, english_name, native, en, catalog, old_header):
              ("Content-Type", "text/plain; charset=UTF-8"), ("Content-Transfer-Encoding", "8bit"),
              ("Plural-Forms", forms)],
             [f"# SRoli Download in {english_name} ({native}), made from i18n/{code}.tsv by",
-             f"# tools/i18n/po.py. Translate it on {WEBLATE},",
-             f"# or edit i18n/{code}.tsv (see CONTRIBUTING.md)."])
+             f"# tools/i18n/po.py. Edit i18n/{code}.tsv (see CONTRIBUTING.md)."])
     forms = nplurals(header)
     if not forms:
         raise SystemExit(f"i18n/po/{code}.po: no nplurals in its header")

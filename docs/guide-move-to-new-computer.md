@@ -33,7 +33,7 @@ Right-click a stopped download and choose **Export unfinished download...**: one
 
 ## Coming from another download manager
 
-**Tasks → Import → From IDM export file...** reads an `.ef2` export of your old list, and **From text file...** picks every web address out of a text file. See [Import your download list](https://misterdownloadmanager.com/features/import-idm.html).
+**Tasks → Import → From IDM export file...** reads an `.ef2` export of your old list, and **From text file...** picks every web address out of a text file. See [Import your download list](https://github.com/merchbysroli-tech/SRoli-Download).
 
 ## Next steps
 

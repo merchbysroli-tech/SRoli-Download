@@ -2416,7 +2416,7 @@
 #. title of the window that sums up downloads added together (a playlist, a batch) once all are done
 	Downloads complete	Downloads complete
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 	Downloads files, videos and torrents	Downloads files, videos and torrents
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       build_run:
-        description: Completed desktop preview run ID
+        description: Desktop preview run ID
         type: string
         required: true
       platform:
@@ -27,6 +27,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       BUILD_RUN: ${{ inputs.build_run }}
+      PLATFORM: ${{ inputs.platform }}
       DRAFT_TAG: ${{ inputs.draft_tag }}
     steps:
       - name: Verify the build and release draft
@@ -34,8 +35,14 @@ jobs:
           set -euo pipefail
           [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
           [[ "$DRAFT_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN"             --jq '.path == ".github/workflows/preview.yml" and .head_branch == "main" and .status == "completed"' |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN"             --jq '.path == ".github/workflows/preview.yml" and .head_branch == "main"' |
             grep -qx true
+          case "$PLATFORM" in
+            windows) jobs='[.jobs[] | select(.name == "windows")] | length == 1 and all(.[]; .conclusion == "success")' ;;
+            macos) jobs='[.jobs[] | select(.name | startswith("macos ("))] | length == 2 and all(.[]; .conclusion == "success")' ;;
+            *) exit 2 ;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN/jobs" --jq "$jobs" | grep -qx true
           gh release view "$DRAFT_TAG" --repo "$GITHUB_REPOSITORY"             --json isDraft,isPrerelease --jq '.isDraft and .isPrerelease' | grep -qx true
       - name: Download and verify Windows packages
         if: inputs.platform == 'windows'

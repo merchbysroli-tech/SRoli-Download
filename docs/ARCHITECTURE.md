@@ -1,15 +1,15 @@
 # Architecture
 
-How Mister Download Manager's pieces fit together.
+How SRoli Download's pieces fit together.
 
 ## Crates
 
 | Path | Crate | Role |
 |---|---|---|
 | `crates/engine` | `mdm-engine` | Downloads one file over HTTP(S) or FTP(S): probe, segment planner, connection workers, resume state, per-host limits, speed limiter, checksums, proxy scripts |
-| `crates/app` | `mdm-app` | The desktop app (`misterdownloadmanager.exe`, egui): list, categories, queues, scheduler, dialogs, tray, settings |
-| `crates/cli` | `mdm-cli` | Headless downloads with progress (`get`, `resume`), videos, torrents and the automation API's commands: a library the app's program runs (`misterdownloadmanager --cli …`), and `misterdownloadmanager-cli`, a small launcher that starts it with the same arguments, terminal and exit code |
-| `crates/mcp` | `mdm-mcp` | The MCP server (`misterdownloadmanager-mcp`): AI assistants list, add and control the running app's downloads through the automation API |
+| `crates/app` | `mdm-app` | The desktop app (`srolidownload.exe`, egui): list, categories, queues, scheduler, dialogs, tray, settings |
+| `crates/cli` | `mdm-cli` | Headless downloads with progress (`get`, `resume`), videos, torrents and the automation API's commands: a library the app's program runs (`srolidownload --cli …`), and `srolidownload-cli`, a small launcher that starts it with the same arguments, terminal and exit code |
+| `crates/mcp` | `mdm-mcp` | The MCP server (`srolidownload-mcp`): AI assistants list, add and control the running app's downloads through the automation API |
 | `crates/remote` | `mdm-remote` | The remote control (#141): the HTTPS server a paired phone or computer on the local network uses (its page, pairing codes, device tokens, the self-signed certificate); every request becomes an automation API command the app answers |
 | `crates/aria2` | `mdm-aria2` | aria2's JSON-RPC (#2171): `/jsonrpc` over HTTP and WebSocket on 127.0.0.1 (and, when allowed, the remote control's local network addresses); each call checked (`token:` secret, `Host`, `Origin`) and asked of the app as an `mdm_ipc::aria2::Ask`; the notifications from what changed in the list |
 | `crates/nmhost` | `mdm-nmhost` | The browser's native messaging host: takes captured downloads from the extension and hands them to the app |
@@ -25,7 +25,7 @@ How Mister Download Manager's pieces fit together.
 | `extension/` | — | The Chromium (MV3) and Firefox extension |
 | `docs/` | — | The user guide and tutorials, this file, the benchmark data; the website makes the guide its help pages, which Help opens |
 | `changes/` | — | The next release's changelog entries, one file per change (CONTRIBUTING.md); `tools/release/changelog.py` puts them in CHANGELOG.md's `[Unreleased]` where it is read, and the release moves them into its section |
-| `website/` | — | misterdownloadmanager.com's own pages (home, download, features, themes, FAQ); `tools/website/build.py` adds the help from `docs/` and the news from the CHANGELOG, in 22 languages, and GitHub Pages publishes it |
+| `website/` | — | Historical upstream site source, kept as a build reference |
 
 Dependencies point inward: `app`, `cli`, `mcp`, `nmhost` and `remote` use `engine` and `ipc`; the engine knows
 nothing of the UI. The app sees the engine only through its events (progress, segment table
@@ -241,8 +241,8 @@ changes.
 ### Data
 
 The download list and settings are saved atomically to the data folder (`downloads.json`):
-`%APPDATA%\misterdownloadmanager\` on Windows, `~/.local/share/misterdownloadmanager` on Linux,
-`~/Library/Application Support/misterdownloadmanager` on macOS, a `data` folder beside a portable
+`%APPDATA%\srolidownload\` on Windows, `~/.local/share/srolidownload` on Linux,
+`~/Library/Application Support/srolidownload` on macOS, a `data` folder beside a portable
 copy, or `MDM_DATA_DIR` (`mdm_ipc::data_dir`). The browser host reads the same file for the
 capture rules, so a change in Options applies to the next captured download.
 

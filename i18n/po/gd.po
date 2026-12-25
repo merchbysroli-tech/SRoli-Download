@@ -4395,7 +4395,7 @@ msgid "Downloads complete"
 msgstr "Luchdaidhean a-nuas deiseil"
 
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 msgid "Downloads files, videos and torrents"
 msgstr "A’ luchdadh a-nuas faidhlichean, bhideothan is sruthan"
 

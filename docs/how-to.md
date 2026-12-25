@@ -2,7 +2,7 @@
 
 [← Back to docs index](README.md)
 
-Short answers to the questions people ask about Mister Download Manager, each with the steps to follow and a picture of the window, the control to use ringed. They are grouped by task. Every guide links to the full help page for the details.
+Short answers to the questions people ask about SRoli Download, each with the steps to follow and a picture of the window, the control to use ringed. They are grouped by task. Every guide links to the full help page for the details.
 
 ## Catching browser downloads
 
@@ -82,6 +82,6 @@ Short answers to the questions people ask about Mister Download Manager, each wi
 
 ## Something else?
 
-- [Questions and answers](https://misterdownloadmanager.com/faq/): what MDM is, installing, browsers, privacy.
+- [Questions and answers](https://github.com/merchbysroli-tech/SRoli-Download): what MDM is, installing, browsers, privacy.
 - [Troubleshooting](troubleshooting.md): what to check when a download fails or the browser doesn't hand it over.
-- Not answered here? [Ask on GitHub](https://github.com/anefzaoui/misterdownloadmanager/discussions), or use **Help → Report a problem** in MDM.
+- Not answered here? [Ask on GitHub](https://github.com/merchbysroli-tech/SRoli-Download/discussions), or use **Help → Report a problem** in MDM.

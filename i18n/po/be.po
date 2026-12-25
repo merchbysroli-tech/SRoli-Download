@@ -4310,7 +4310,7 @@ msgid "Downloads complete"
 msgstr "Спампоўванне завершана"
 
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 msgid "Downloads files, videos and torrents"
 msgstr "Спампоўвае файлы, відэа і торэнты"
 

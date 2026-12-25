@@ -143,7 +143,7 @@ Right-click the list's blank space for **Add new download**, **Select all**, **A
 - On a finished download, double-click shows its **Properties**. To open the file instead, right-click any download and choose **On Double click → Open**.
 - **Alt+Enter** always opens **Properties**.
 - **Preview** (right-click an unfinished video or sound file) opens it in its player while it
-  downloads ([#2369](https://github.com/anefzaoui/misterdownloadmanager/issues/2369)). MDM then downloads it in order from the start, so the part you watch
+  downloads (#2369 (upstream issue #2369)). MDM then downloads it in order from the start, so the part you watch
   first is there first; a torrent's Preview opens its largest chosen video or sound file and
   switches on **Download in order** until it finishes. It needs some of the file already
   downloaded, and stays greyed for other files, which can't be opened before they're complete.
@@ -151,7 +151,7 @@ Right-click the list's blank space for **Add new download**, **Select all**, **A
   `.mdm-preview` folder beside it; MDM removes that, and only that, once the preview is over
   (after a crash, at the next start). On Linux and macOS, Preview needs a drive that can give a
   file a second name (not FAT32 or exFAT).
-- **Preview of a video from a page** ([#2541](https://github.com/anefzaoui/misterdownloadmanager/issues/2541)):
+- **Preview of a video from a page** (#2541 (upstream issue #2541)):
   a video that comes in pieces (an HLS `.m3u8` stream, or DASH) plays while it downloads too.
   MDM joins its pieces in order into one file as they arrive, so the start is there first and
   the disk holds each piece once; encrypted (AES-128) pieces are decrypted as they come. The

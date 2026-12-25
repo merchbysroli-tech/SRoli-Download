@@ -7,11 +7,11 @@ version 0.5.2 and the releases before it have no Windows 7 files. It was
 tried on Windows 7 SP1 virtual machines (64-bit in English, 32-bit in French: the window, the
 notification-area icon, Options, HTTPS downloads, torrents, pause and resume, setup and its
 uninstaller), not yet on real PCs with their own graphics drivers. If you run Windows 7, you can
-help: tell me how it went in an [issue](https://github.com/anefzaoui/misterdownloadmanager/issues).
+help: tell me how it went in an [issue](https://github.com/merchbysroli-tech/SRoli-Download/issues).
 
 ## Choose a download
 
-The [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases)
+The [Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases)
 page has Windows 7 files, from version 0.6.0, with `win7` and the processor in their names:
 
 | Files | For |
@@ -127,7 +127,7 @@ Actions can't open one). It is merged after a run on the Windows 7 test machines
 ```
 tools\win7\cargo.ps1 -Arch x64 build --release --no-default-features -p mdm-app
 tools\installer\build.ps1 -Arch x64 -Windows7     # the setup and both zips, then the import check
-python tools\win7\imports.py check target\x86_64-win7-windows-msvc\release\misterdownloadmanager.exe
+python tools\win7\imports.py check target\x86_64-win7-windows-msvc\release\srolidownload.exe
 ```
 
 `tools/win7/cargo.ps1` installs the pinned toolchain when missing and passes the target and

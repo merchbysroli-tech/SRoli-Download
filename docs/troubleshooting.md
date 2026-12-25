@@ -56,9 +56,9 @@ Its archive's test found files in it that don't read back whole ([Testing archiv
 ## The browser doesn't send downloads to MDM
 
 1. Was MDM installed with the setup, with **Set up browser integration** ticked? A portable copy can't take browser downloads. Run the setup again to add it.
-2. Is the extension loaded and turned on? Look for **Mister Download Manager** on the browser's extensions page. In Firefox, install it from addons.mozilla.org: a temporary add-on is gone after a restart. See [Browser integration](browser-integration.md).
+2. Is the extension loaded and turned on? Look for **SRoli Download** on the browser's extensions page. In Firefox, install it from addons.mozilla.org: a temporary add-on is gone after a restart. See [Browser integration](browser-integration.md).
 3. Is **Options → General → Use advanced browser integration** on, and your browser ticked under **Capture downloads from the following browsers**?
-4. Is the file's type in **Options → File types**? Only listed types are taken automatically. **Download with Mister Download Manager** on the right-click menu takes any link.
+4. Is the file's type in **Options → File types**? Only listed types are taken automatically. **Download with SRoli Download** on the right-click menu takes any link.
 5. Is the site in **Don't start downloading automatically from the following sites**?
 
 When none of this helps, the browser keeps the download, so nothing is lost. The extension's toolbar button says why it couldn't reach MDM; see [The browser and MDM aren't connected](browser-help.md).
@@ -78,9 +78,9 @@ See [If a video won't download](video.md#if-a-video-wont-download).
 
 When MDM can't write where it wants to, it doesn't stop with an error. It tries a short list of places that are usually writable, in order, checks each one with a real test write, uses the first that works, and tells you where things went:
 
-- **Its helpers** (yt-dlp, ffmpeg and the others, normally `tools` in [its data folder](#where-your-data-is)): your user's own application folders (on Windows `%LOCALAPPDATA%\misterdownloadmanager\tools`, then `%APPDATA%`; on Linux `~/.local/share/misterdownloadmanager/tools`; on a Mac `~/Library/Application Support/misterdownloadmanager/tools`), then the system's temporary folder. MDM remembers the folder that worked and keeps using it. At every start it tries its own folder first, and goes back to it as soon as it can write there again.
-- **A download** whose folder can't be written (no permission, a read-only drive), before any of it was saved: `Downloads\Mister Download Manager`, then `Documents`. Only that download moves. The window that says so offers **Use this folder from now on** (the download's category saves there from then on), **Change...** (pick another folder for this download) and **Open folder**. A drive or network share that is gone isn't a folder that can't be written: that download waits for it, as before.
-- **A portable copy** whose `data` folder is read-only (a write-protected USB stick, or a copy inside Program Files): its list and settings go to the installed copy's place (`%APPDATA%\misterdownloadmanager`), and MDM says so at every start until the folder can be written again. Move the copy to a folder you can write to, or turn off the stick's write protection.
+- **Its helpers** (yt-dlp, ffmpeg and the others, normally `tools` in [its data folder](#where-your-data-is)): your user's own application folders (on Windows `%LOCALAPPDATA%\srolidownload\tools`, then `%APPDATA%`; on Linux `~/.local/share/srolidownload/tools`; on a Mac `~/Library/Application Support/srolidownload/tools`), then the system's temporary folder. MDM remembers the folder that worked and keeps using it. At every start it tries its own folder first, and goes back to it as soon as it can write there again.
+- **A download** whose folder can't be written (no permission, a read-only drive), before any of it was saved: `Downloads\SRoli Download`, then `Documents`. Only that download moves. The window that says so offers **Use this folder from now on** (the download's category saves there from then on), **Change...** (pick another folder for this download) and **Open folder**. A drive or network share that is gone isn't a folder that can't be written: that download waits for it, as before.
+- **A portable copy** whose `data` folder is read-only (a write-protected USB stick, or a copy inside Program Files): its list and settings go to the installed copy's place (`%APPDATA%\srolidownload`), and MDM says so at every start until the folder can be written again. Move the copy to a folder you can write to, or turn off the stick's write protection.
 
 The log says, each time, which folder couldn't be written and why.
 
@@ -116,7 +116,7 @@ Where only the letters are too small, the sizes under **View → Font** draw the
 
 A window larger than the screen at that size (Options at 200 % on a 1366 × 768 screen) opens as large as the screen allows, and the rest scrolls: with the scroll bars, the mouse wheel, or **Tab** to the next control.
 
-MDM tells Windows it draws for each monitor's own scale, so Windows never stretches its windows into blur, and it draws Windows' fonts grid-fitted to whole pixels. If the text still looks blurred, tell us your screen's resolution and Windows' display scale when you [report it](https://github.com/anefzaoui/misterdownloadmanager/issues).
+MDM tells Windows it draws for each monitor's own scale, so Windows never stretches its windows into blur, and it draws Windows' fonts grid-fitted to whole pixels. If the text still looks blurred, tell us your screen's resolution and Windows' display scale when you [report it](https://github.com/merchbysroli-tech/SRoli-Download/issues).
 
 ## The window freezes or draws wrongly
 
@@ -129,7 +129,7 @@ On Windows, MDM draws its windows with Direct3D 12; on Linux and macOS, with Ope
 - On Linux, Vulkan needs your graphics card's Vulkan driver: Mesa's (`mesa-vulkan-drivers` on Ubuntu and Debian, `vulkan-radeon` or `vulkan-intel` on Arch) for AMD and Intel, NVIDIA's own driver for NVIDIA.
 - If neither can start, MDM draws with a software renderer (Microsoft's on Windows, Mesa's on Linux), so the window still opens (Remote Desktop, a virtual machine without a graphics driver). It works, but keeps the processor busier while a window changes.
 - **Software drawing, chosen.** The same software renderer draws when you ask for it. If MDM's windows show **stretched coloured triangles, icons as flat squares or text as black blocks**, the graphics driver draws them wrongly without failing, and MDM can't see that. Choose **View → Draw with → Software**, quit MDM (**Tasks → Exit**) and start it again: the processor draws the windows instead of the graphics card. On Windows that is Mesa's llvmpipe once you downloaded it (below), else Microsoft's WARP; on Linux, Mesa's lavapipe (`mesa-vulkan-drivers` on Ubuntu and Debian, `vulkan-swrast` on Arch). It keeps the processor busier, so choose **OpenGL** or **Direct3D** again after a graphics driver update. A software start that fails or crashes is remembered, and the next start draws the usual way (**No software renderer started here: the graphics card draws**); choosing **Software** again tries it again. macOS has no software choice: its windows always draw with the Mac's own graphics.
-- If the window can't be read well enough to reach that menu, start MDM once with `--software-drawing`: on Windows, press **Win+R** and run `"%LOCALAPPDATA%\Programs\Mister Download Manager\misterdownloadmanager.exe" --software-drawing` (the installer's folder; a portable copy's own `misterdownloadmanager.exe` otherwise); on Linux, run `misterdownloadmanager --software-drawing` in a terminal. That start draws as **Software** does, and then **View → Draw with → Software** keeps it so. Quit MDM first if it is in the notification area.
+- If the window can't be read well enough to reach that menu, start MDM once with `--software-drawing`: on Windows, press **Win+R** and run `"%LOCALAPPDATA%\Programs\SRoli Download\srolidownload.exe" --software-drawing` (the installer's folder; a portable copy's own `srolidownload.exe` otherwise); on Linux, run `srolidownload --software-drawing` in a terminal. That start draws as **Software** does, and then **View → Draw with → Software** keeps it so. Quit MDM first if it is in the notification area.
 - On Windows, Microsoft's software renderer (WARP) keeps the processor much busier than Mesa's (llvmpipe), the more so the larger the window. Wherever WARP draws, for want of a graphics driver or because you chose **Software**, MDM offers once to download llvmpipe (about 15 MB on 64-bit Windows and 13 MB on 32-bit, MDM's own build of Mesa on GitHub, made from pal1000's mesa-dist-win), and **View → Draw with → Download Mesa's software renderer (llvmpipe)...** offers it at any time. Nothing downloads until you press **Download**; it is checked against MDM's signed list of checked builds, as ffmpeg is, and kept in MDM's data folder (`tools\mesa`). MDM draws with it from its next start, before WARP, and **View → Draw with** says **Software (llvmpipe)** (with **Software** chosen: **Software (llvmpipe) draws**). If it can't start or draw there, MDM remembers that and draws with WARP again (**Software (llvmpipe) didn't start here: WARP draws**); a newer llvmpipe is tried again. To stop using it, quit MDM and delete the `tools\mesa` folder.
 - On Windows, when OpenGL fails on a card without Direct3D 12, MDM draws with Direct3D on Microsoft's software renderer (WARP) from the next start, and **View → Draw with** says why: OpenGL couldn't start, it is too old to draw MDM (older than 3.0, such as Intel's first HD Graphics, whose OpenGL 2.1 drew MDM's windows as garbage), its first window didn't show within 10 seconds, MDM froze inside the graphics driver while OpenGL showed a frame (the older Intel HD Graphics and AMD Radeon cards' drivers did), or MDM crashed inside it (**OpenGL crashed inside its driver here**). Choosing **OpenGL** there tries it again; so does a graphics driver update.
 - If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards' do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and **View → Draw with** says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.
@@ -140,7 +140,7 @@ On Windows, MDM draws its windows with Direct3D 12; on Linux and macOS, with Ope
 
 ## The setup or MDM won't start
 
-- If Windows says **Windows protected your PC**, click **More info**, check that the file is `MisterDownloadManager-<version>-setup.exe` from the [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases) page, then click **Run anyway**.
+- If Windows says **Windows protected your PC**, click **More info**, check that the file is `SRoliDownload-<version>-setup.exe` from the [Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases) page, then click **Run anyway**.
 - **The setup says a Microsoft component is missing:** MDM needs Microsoft's Visual C++ Redistributable, and Windows couldn't load it (it is missing, or damaged, such as a 32-bit copy where the 64-bit one should be). Choose **Download and install**: the setup downloads it from Microsoft, checks that the file is signed by Microsoft, runs it (Windows asks for your permission) and checks again. Offline, install it yourself from Microsoft ([x64](https://aka.ms/vc14/vc_redist.x64.exe), [ARM64](https://aka.ms/vc14/vc_redist.arm64.exe), [32-bit](https://aka.ms/vc14/vc_redist.x86.exe)); if it says it is installed already, choose **Repair**. MDM's own programs carry this runtime inside from version 0.6.0, so this is rare.
 - **The setup says your graphics driver may be missing or too old:** MDM found no way to draw its windows with Direct3D 12. It still tries OpenGL when it starts. Update the graphics driver through Windows Update or from your PC's or graphics card's maker (Intel, AMD or NVIDIA); see [The window freezes or draws wrongly](#the-window-freezes-or-draws-wrongly).
 - To run the same check yourself, see [Check that MDM can run here](command-line.md#check-that-mdm-can-run-here).
@@ -154,19 +154,19 @@ It is most likely a false alarm. Some antivirus programs judge a program they do
 
 **Check that your copy is ours:**
 
-1. Download MDM only from [misterdownloadmanager.com](https://misterdownloadmanager.com/download.html) or [GitHub Releases](https://github.com/anefzaoui/misterdownloadmanager/releases).
+1. Download MDM only from [the SRoli Download project](https://github.com/merchbysroli-tech/SRoli-Download/releases) or [GitHub Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases).
 2. Get your file's SHA-256 checksum, with the downloaded file's name in place of `<file>`: on Windows, in PowerShell, `Get-FileHash <file>`; on Linux, `sha256sum <file>`; on macOS, `shasum -a 256 <file>`.
-3. Compare it with the same file's line in that release's `SHA256SUMS.txt` (capital or small letters don't matter). To be sure the list itself is ours, check its signature, `SHA256SUMS.txt.sig`, with MDM's release key: see [Check your download](https://misterdownloadmanager.com/download.html#check-your-download).
+3. Compare it with the same file's line in that release's `SHA256SUMS.txt` (capital or small letters don't matter). To be sure the list itself is ours, check its signature, `SHA256SUMS.txt.sig`, with MDM's release key: see [Check your download](https://github.com/merchbysroli-tech/SRoli-Download/releases).
 
-If they match, it is the file we published. MDM is open source and built in public: every release is built from the [public source code](https://github.com/anefzaoui/misterdownloadmanager) by GitHub Actions, on GitHub's servers, with [every build's log](https://github.com/anefzaoui/misterdownloadmanager/actions) there to see, so anyone can read what went into it and build it again.
+If they match, it is the file we published. MDM is open source and built in public: every release is built from the [public source code](https://github.com/merchbysroli-tech/SRoli-Download) by GitHub Actions, on GitHub's servers, with [every build's log](https://github.com/merchbysroli-tech/SRoli-Download/actions) there to see, so anyone can read what went into it and build it again.
 
 **Then:**
 
 - Report the file to your antivirus as a false positive: [Microsoft Defender](https://www.microsoft.com/en-us/wdsi/filesubmission), [Malwarebytes](https://help.malwarebytes.com/hc/en-us/articles/31589211404571-Report-a-false-positive-to-Malwarebytes-Support), [Avast](https://www.avast.com/report-false-positive), [AVG](https://www.avg.com/en-ww/report-false-positive), [Bitdefender](https://www.bitdefender.com/consumer/support/answer/29358/), [Kaspersky](https://support.kaspersky.com/1870), [ESET](https://support.eset.com/en/kb141).
-- [Tell us on GitHub](https://github.com/anefzaoui/misterdownloadmanager/issues) which antivirus it was, the detection's name and the file, so we can report it too.
+- [Tell us on GitHub](https://github.com/merchbysroli-tech/SRoli-Download/issues) which antivirus it was, the detection's name and the file, so we can report it too.
 - If your antivirus quarantined MDM, restore it and add an exception for its folder.
 
-If the checksum doesn't match, or the copy came from anywhere else, don't run it: delete it and [tell us](https://github.com/anefzaoui/misterdownloadmanager/issues).
+If the checksum doesn't match, or the copy came from anywhere else, don't run it: delete it and [tell us](https://github.com/merchbysroli-tech/SRoli-Download/issues).
 
 ## HTTPS downloads fail with "no certificates" (Linux)
 
@@ -180,9 +180,9 @@ If a site still says *not trusted (self-signed or from an unknown issuer)*, its 
 
 ## Where your data is
 
-- Installed or the plain zip: `%APPDATA%\misterdownloadmanager`. The list and settings are in `downloads.json`.
-- Portable: the `data` folder next to `misterdownloadmanager.exe`.
-- Linux: `~/.local/share/misterdownloadmanager`; a Mac: `~/Library/Application Support/misterdownloadmanager`.
+- Installed or the plain zip: `%APPDATA%\srolidownload`. The list and settings are in `downloads.json`.
+- Portable: the `data` folder next to `srolidownload.exe`.
+- Linux: `~/.local/share/srolidownload`; a Mac: `~/Library/Application Support/srolidownload`.
 - Passwords (Sites Logins, the proxy, debrid accounts) are in the system's keychain, not in `downloads.json`; see [Options → Sites Logins](options-sites-logins.md#where-passwords-are-kept).
 
 To back up your list, quit MDM (**Tasks → Exit**) and copy `downloads.json`.
@@ -208,22 +208,22 @@ When there is one, **Update now** downloads it, checks it, puts it in place and 
 | Linux, the .deb or .rpm | Opens the checked package in your system's package installer, which asks for your password. |
 | Linux, another package manager's package (pacman, ...) | Nothing: the window says so, and your system's updates bring the new version. |
 
-MDM installs an update only when the release's list of checksums is signed by MDM's release key and the file matches it; anything else is refused, and **Download** opens the [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases) page instead. Updating this way starts with version 0.2.1: earlier versions open the Releases page.
+MDM installs an update only when the release's list of checksums is signed by MDM's release key and the file matches it; anything else is refused, and **Download** opens the [Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases) page instead. Updating this way starts with version 0.2.1: earlier versions open the Releases page.
 
 MDM asks GitHub's API for the newest version (of MDM, and of yt-dlp). GitHub answers 60 such questions an hour for each internet address, so on a network many people share (a mobile or home internet provider that puts many customers behind one address, a campus, an office) others can use them up. MDM then reads GitHub's ordinary release pages instead, with the same checks of what it downloads. If GitHub refuses those too, the window says **api.github.com refused the request (403 Forbidden): too many requests from your network for now**: try again in an hour, or from another network.
 
 The AppImage can also be updated by AppImage tools (AppImageLauncher, Gear Lever, AppImageUpdate): it carries the address of its updates, and each release has its `.AppImage.zsync` file, so those tools download only the parts that changed. This starts with the AppImage of the version after 0.2.4.
 
-**Help → About Mister Download Manager** shows the version you have.
+**Help → About SRoli Download** shows the version you have.
 
-![About Mister Download Manager: its version, licence and links](images/help/about-updates.webp)
+![About SRoli Download: its version, licence and links](images/help/about-updates.webp)
 *Help → About: the version you have.*
 
 ## Reporting a problem
 
 Choose **Help → Report a problem**. It opens the bug report form on GitHub with your MDM version, your system and its version, how MDM was installed and its interface language already filled in. Describe what happened, what you expected and the steps that make it happen. For a download, include the address if you can share it, and the reason shown under **Status**.
 
-You can also [open the form yourself](https://github.com/anefzaoui/misterdownloadmanager/issues/new?template=bug.yml); it asks for the same details.
+You can also [open the form yourself](https://github.com/merchbysroli-tech/SRoli-Download/issues/new?template=bug.yml); it asks for the same details.
 
 ## Next steps
 

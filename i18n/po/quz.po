@@ -4140,7 +4140,7 @@ msgid "Downloads complete"
 msgstr "Uraykachiykuna tukusqa"
 
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 msgid "Downloads files, videos and torrents"
 msgstr "Khipukunata, videokunata chaymanta torrentkunata uraykachin"
 

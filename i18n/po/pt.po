@@ -4225,7 +4225,7 @@ msgid "Downloads complete"
 msgstr "Transferências concluídas"
 
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 msgid "Downloads files, videos and torrents"
 msgstr "Transfere ficheiros, vídeos e torrents"
 

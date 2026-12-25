@@ -41,6 +41,6 @@ Rows marked **(auto)** are limits MDM learned by itself from servers that refuse
 ## Next steps
 
 - [How MDM uses connections →](connections-and-speed.md#how-mdm-uses-connections)
-- [Why is MDM faster than a browser? →](https://misterdownloadmanager.com/faq/why-faster.html)
+- [Why is MDM faster than a browser? →](https://github.com/merchbysroli-tech/SRoli-Download)
 - [How do I use a proxy or my VPN with MDM? →](guide-use-proxy.md)
 - [All how-to guides →](how-to.md)

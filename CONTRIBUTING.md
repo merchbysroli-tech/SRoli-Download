@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with Mister Download Manager. Bug reports, ideas, translation fixes and pull
+Thanks for helping with SRoli Download. Bug reports, ideas, translation fixes and pull
 requests are all welcome.
 
 MDM is used by a lot of people every day, and the rules below keep every change reviewable and
@@ -167,7 +167,7 @@ public-safe words, exactly as the changelog will show it:
 ```markdown
 ### Fixed
 
-- **Video names from the page's title** ([#123](https://github.com/anefzaoui/misterdownloadmanager/issues/123)):
+- **Video names from the page's title** (#123 (upstream issue #123)):
   a video saved from a page is named after the page's title instead of a number.
 ```
 
@@ -225,17 +225,7 @@ pull request that changes the crates they read through, and for longer every wee
 The interface is in every language Windows 11 offers. The catalogs in [`i18n/`](i18n) were made
 by machine translation, and each machine row waits for a native speaker.
 
-**Translate in your browser on Weblate:**
-<https://hosted.weblate.org/projects/mister-download-manager/>. Sign in, pick your language, and
-work through the strings not approved yet: a machine translation shows as *Translated*, waiting
-for review, and a translation a person checked shows as *Approved*. Fix the text if it needs it
-and save it. Approving a machine translation without changing it is kept on Weblate, but isn't
-carried back to the catalogs yet (their row keeps its `#, machine` line); that is still to come.
-Keep `{placeholders}` and the one `&` (the keyboard shortcut letter);
-Weblate's checks warn when one goes missing. Weblate sends your work here as a pull request, and
-a workflow puts it into the catalogs (`tools/i18n/po.py`), so nothing else is needed from you.
-
-**Or edit the catalogs in a pull request**, if you prefer:
+**Edit the language catalog in a pull request:**
 
 1. Open `i18n/<code>.tsv` (the codes are in [`i18n/languages.tsv`](i18n/languages.tsv)).
 2. Fix the translation in the row's third column and delete its `#, machine` line.

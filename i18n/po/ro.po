@@ -4310,7 +4310,7 @@ msgid "Downloads complete"
 msgstr "Descărcări finalizate"
 
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what SRoli Download is
 msgid "Downloads files, videos and torrents"
 msgstr "Descarcă fișiere, videoclipuri și torrente"
 

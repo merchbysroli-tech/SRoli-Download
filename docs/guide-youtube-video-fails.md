@@ -40,7 +40,7 @@ Some videos play only when you are signed in (age-restricted or members-only vid
 ## Still not working?
 
 - Videos protected with DRM (most paid streaming services) can't be downloaded, and MDM doesn't try.
-- If yt-dlp itself can't install or update (a network that blocks GitHub), see [Why does installing yt-dlp time out?](https://misterdownloadmanager.com/faq/helper-install-timeout.html).
+- If yt-dlp itself can't install or update (a network that blocks GitHub), see [Why does installing yt-dlp time out?](https://github.com/merchbysroli-tech/SRoli-Download).
 - Use **Help → Report a problem** and include the page's address.
 
 ## Next steps

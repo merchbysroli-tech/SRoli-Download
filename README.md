@@ -1,40 +1,72 @@
-# SRoli Download
+<div align="center">
+  <img src="docs/images/logo.png" alt="SRoli Download logo" width="112">
+  <h1>SRoli Download</h1>
+  <p>A download manager for files, torrents, and browser links.</p>
+  <p>
+    <a href="#download"><strong>Download</strong></a> ·
+    <a href="#features">Features</a> ·
+    <a href="#getting-started">Getting started</a> ·
+    <a href="#build-from-source">Build from source</a>
+  </p>
+</div>
 
-<img src="docs/images/logo.png" alt="SRoli Download icon" width="96">
+## Download
 
-SRoli Download is a download manager for files, torrents and video. It supports resumable downloads,
-queues and browser integration. This preview is based on Mister Download Manager v0.6.1 (commit `1783656c2da093d0f402bed3969c61a1152c1b0f`).
+Open [SRoli Download releases](https://github.com/merchbysroli-tech/sroli-download/releases)
+and expand **Assets**. Choose the package for your computer.
 
-## Preview builds
+| Platform | File |
+| --- | --- |
+| Windows x64 | `SRoliDownload-0.6.1-setup.exe` or `SRoliDownload-0.6.1-portable.zip` |
+| Mac with Apple Silicon (M-series) | `SRoliDownload-0.6.1-macos-arm64.dmg` |
+| Mac with Intel | `SRoliDownload-0.6.1-macos-x86_64.dmg` |
+| Linux x86-64 | Build from source or run the Linux preview workflow. |
 
-The **SRoli Download desktop preview** GitHub Actions workflow builds Windows, Linux and macOS
-preview binaries and browser add-ons. The **Android release** workflow produces unsigned Android
-artifacts. Both workflows run on demand. [SRoli Download releases](https://github.com/merchbysroli-tech/sroli-download/releases)
-is the destination for builds that have passed verification and are ready to distribute.
+The Windows and macOS downloads are preview builds. The Windows installer is unsigned. The Mac
+app is ad-hoc signed and awaits Apple notarization. Android packaging is available as a separate
+[build workflow](.github/workflows/android-release.yml).
 
-Build on desktop with Rust 1.98 or newer, a C/C++ toolchain, CMake and libclang:
+## Features
+
+![SRoli Download 0.6.1 on Linux showing four completed sample downloads](docs/images/sroli-download-desktop.webp)
+
+- **Downloads with resume.** Pause a transfer and continue from the saved part when the server
+  supports resuming. See the speed, size, and estimated time remaining in the download list.
+- **Queues and limits.** Group downloads, schedule a queue, or limit its bandwidth while you work.
+- **Torrents and magnet links.** Choose which files to download and manage them alongside ordinary
+  web downloads.
+- **Browser integration.** Hand browser downloads to the desktop app using the bundled Chromium
+  extension.
+- **Media and automation.** Use the media tools with supported links, or control transfers from
+  the [command line](docs/command-line.md).
+
+## Getting started
+
+1. **Windows** — run the setup file, or extract the portable ZIP and open `srolidownload.exe`.
+   **Mac** — open the disk image and drag **SRoli Download** into Applications.
+2. Open **Add URL**, paste a download link, and choose where to save the file.
+3. Use **Downloads** to pause or resume a transfer. Use **Scheduler** when you want a queue to run
+   at a particular time.
+
+See the [user guide](docs/README.md) for browser setup, queues, troubleshooting, and automation.
+
+## Build from source
+
+Use Rust 1.98 or later, a C/C++ toolchain, CMake, and libclang.
 
 ```sh
 cargo build --locked --release -p mdm-app -p mdm-cli -p mdm-nmhost -p mdm-mcp
 ```
 
-The output executable is `target/release/srolidownload` (`srolidownload.exe` on Windows).
-See [Android build instructions](android/README.md) for the Android SDK and NDK requirements.
+Run `target/release/srolidownload` on macOS or Linux, or `target/release/srolidownload.exe` on
+Windows. The [desktop preview workflow](.github/workflows/preview.yml) packages the platform
+builds. See the [Android build guide](android/README.md) for the SDK and NDK setup.
 
-## Project ownership and release signing
+## Feedback and licence
 
-SRoli has its own application identifiers, profile, installer identity, browser native messaging
-host and GitHub release feed. SRoli's in-app release installer requires a signature from a public
-key compiled in through `SROLI_RELEASE_PUBLIC_KEY`. Preview builds with no configured key cannot
-install an in-app update. Automatic crash uploads require a configured relay. The release notes
-and versioned source can be accessed through GitHub Releases once published.
+[Open an issue](https://github.com/merchbysroli-tech/SRoli-Download/issues/new/choose) with your SRoli
+version, operating system, and steps to reproduce the problem. For vulnerabilities, see
+[Security reports](SECURITY.md).
 
-Dependencies are pinned in `Cargo.lock`. Some are hosted under the original maintainer's GitHub
-account. The inherited Windows packaging scripts also reference pinned, separately distributed
-helper builds. Verify those dependencies as part of release preparation.
-
-## Licence
-
-GNU General Public License v3 or later. SRoli Download contains modified source from
-[Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager), copyright
-2026 Ahmed Nefzaoui and contributors. See [LICENSE](LICENSE) and [ATTRIBUTION.md](ATTRIBUTION.md).
+SRoli Download is licensed under GNU GPL v3 or later. See [LICENSE](LICENSE) and
+[ATTRIBUTION.md](ATTRIBUTION.md) for copyright and third-party notices.

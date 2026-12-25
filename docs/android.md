@@ -1,4 +1,4 @@
-# MDM on Android
+# SRoli Download on Android
 
 [← Back to docs index](README.md)
 
@@ -7,21 +7,9 @@ download engine as on a computer and an interface laid out for a finger.
 
 ## Get it
 
-The Android files are on the [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases)
-page, with `android` in their names:
-
-| File ending | For |
-|---|---|
-| `-android-universal.apk` | Any phone or tablet: take this one if you're not sure. |
-| `-android-arm64-v8a.apk` | Most phones (2017 and newer), smaller. |
-| `-android-armeabi-v7a.apk` | Older phones. |
-| `-android-x86_64.apk` | Chromebooks and emulators. |
-
-Open the file on the phone and let Android install it. The APKs are the **full edition**. A
-**Google Play edition** is coming to Google Play; it never downloads from YouTube or its video
-servers, and never updates its helper programs by itself (the store updates the app). Everything
-else is the same. How the computer treats the two editions when you send a download:
-[Control MDM from your phone](remote-control.md#editions).
+Android previews are produced by the [Android release workflow](../.github/workflows/android-release.yml).
+Check [GitHub Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases) for signed
+packages once they are available. See [Build it yourself](#build-it-yourself) to build a local copy.
 
 ## What is there
 

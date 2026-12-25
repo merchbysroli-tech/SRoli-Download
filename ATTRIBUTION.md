@@ -17,8 +17,8 @@
 
 The SRoli Download app icon (`art/SRoli Download.png`) was generated for this project with
 OpenAI image generation. The original Mister Download Manager icon was made for that project
-by Ahmed Nefzaoui with ChatGPT. The application is derived from Mister Download Manager v0.6.1
-by Ahmed Nefzaoui and contributors under GNU GPL v3 or later.
+by Ahmed Nefzaoui with ChatGPT. The application is derived from [Mister Download Manager v0.6.1](https://github.com/anefzaoui/misterdownloadmanager/tree/1783656c2da093d0f402bed3969c61a1152c1b0f).
+Copyright © 2026 Ahmed Nefzaoui and contributors. The source is licensed under GNU GPL v3 or later.
 
 The Luna, Aero and Aqua themes' icons (`crates/app/assets/themes/luna/icons/`, `aero/icons/`,
 `aqua/icons/`) were drawn for Mister Download Manager, as were the Metro, Adwaita and Breeze
