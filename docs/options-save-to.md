@@ -78,6 +78,8 @@ Meanwhile another category's **Default download directory** box shows General's 
 
 **Set file creation date as provided by the server** gives finished files the date the server reports for them, not the date you downloaded them. Off by default. Tick it to sort a folder by when files were published.
 
+<a id="mark-of-the-web"></a>
+
 ## Mark downloads as coming from the internet {#mark-of-the-web}
 
 **Mark downloaded files as coming from the internet** is on by default. Every file MDM downloads (from the browser, a link you add, a video, a gallery, a torrent, and the files extracted from an archive) carries the mark a browser's downloads carry:

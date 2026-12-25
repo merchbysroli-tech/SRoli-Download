@@ -1,6 +1,10 @@
 # Roadmap
 
-SRoli Download preview builds use the branding and independent release configuration documented in [README.md](README.md). The entries below record the upstream development history.
+SRoli Download preview builds use the branding and independent release configuration documented in [README.md](README.md).
+
+- ✅ [Desktop gallery](docs/screenshots.md) with light and dark screenshots and [preview installation instructions](docs/getting-started.md#verify-your-download).
+
+The entries below record the upstream development history.
 
 What's in version 0.6.1, released on 2026-12-20, what's being built, and what's
 planned. Each item links to its issue, where the details and the discussion are. Released

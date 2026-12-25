@@ -2,11 +2,26 @@
 
 [← Back to docs index](README.md)
 
-With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the referrer), your cookies for the site and the browser's User-Agent, so downloads that need you to be signed in still work. It also gets the address the browser's own download had reached: when a site refuses MDM the link itself (a one-time link the browser has already used, or a site that lets only browsers ask for its links), whatever it answers (its own error codes too), MDM goes on from there once, without your cookies if it is another site; **Download File Info** looks there too, so it shows the file's own name and size. When a site's bot check (Cloudflare's, for one) or its refusal of programs (FileHippo's *412 Precondition Failed*) turns MDM's own connection away, MDM asks once more connecting the way your browser does (the same handshake, settings and order of headers), with your browser's User-Agent and its cookies for that site only, and downloads on it with as many connections as any download, each asking for its part of the file (on one connection when the site refuses parts there); your proxy, network adapter and speed limits apply as usual. The pieces of a video stream (HLS, DASH) go the same way when the site's check refuses them. Some checks (SourceForge's) refuse anything that calls itself a browser without connecting exactly like one, and let a program that says what it is through: when that connection is refused too, MDM asks once more under its own name (`SRoliDownload/` and its version, or the User-Agent you typed in **Options → Downloads**), with the same cookies and referrer, and remembers the site until MDM closes, so its next downloads, and a paused one when it resumes, go that way at once. It solves no challenge: a site that still wants one answered (some Cloudflare checks ask it of every visitor, for the site's pages too) refuses again, and MDM says *this site lets only browsers through*; Alt+click the link to leave the download to the browser, which opens the link, passes the check and keeps the file.
+The browser extension sends selected downloads to SRoli Download. To handle files that require a
+sign-in, it can pass the referring page, browser identity and cookies for the site to the desktop
+app. Only install the extension from a build you trust. To leave a link with the browser, hold
+**Alt** (**Option** on Mac) as you click it.
 
-The extension works in **Google Chrome** and **Microsoft Edge** 109 or later, **Brave**, **Opera** and **Vivaldi**, in **Firefox** 115 or later (Firefox ESR 115 included), and in **Safari** 17 or later on a Mac (see [Safari](#safari-macos)). Chrome 109, Edge 109 and Firefox ESR 115 are the last versions for Windows 7 and 8.1, so the extension works there too, and in the browsers built on them for those systems (Supermium, r3dfox, Thorium for Windows 7).
+The extension targets Chromium browsers from version 109, Firefox from version 115 and
+Safari from version 17 on macOS. The [browser troubleshooting guide](browser-help.md)
+explains how to check the connection.
 
-Browsers built on them work too: Chromium and Helium take the extension as Chrome does, Brave Origin as Brave does, Zen and LibreWolf as Firefox does. On Windows, Zen has a bug of its own (see [The browser and MDM aren't connected](browser-help.md#not-installed)).
+<details>
+<summary>How the browser hands off a download</summary>
+
+The extension passes the original link and the address reached after redirects. This helps with
+one-time links and sites that expect the initial request from a browser. SRoli Download can retry
+with the browser's user agent and site cookies. It does not forward those cookies to an unrelated
+site. Your configured proxy, network adapter and speed limits still apply.
+
+If the site asks for an interactive check, finish the download in your browser.
+
+</details>
 
 ## Set it up
 
@@ -39,13 +54,14 @@ distribution with an Apple Developer ID and notarization is pending.
 
 ### From the plain zip
 
-The `-x64.zip` copy has no installer, but you can register the helper yourself. Open a command prompt in MDM's folder and run:
+For a portable Windows build, open a command prompt in the folder containing
+`srolidownload-nmhost.exe` and run the registration command for your account.
 
 ```
 srolidownload-nmhost.exe --register
 ```
 
-This is for your Windows account only. `--unregister` undoes it. Then load the extension as above, from the zip's `extension` folder.
+This is for your Windows account only. `--unregister` undoes it. Then load the extension as above, from the ZIP's `extension/chromium` folder.
 
 ## What it takes
 

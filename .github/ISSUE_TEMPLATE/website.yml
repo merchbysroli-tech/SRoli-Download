@@ -1,14 +1,14 @@
-# Problems with srolidownload.local. Each page's "Report a problem with this page" opens it
+# Problems with the SRoli Download documentation. Each page's "Report a problem with this page" opens it
 # with the page filled in (tools/website/build.py: the id `page` is the URL's parameter).
-name: Website problem
-description: A mistake, a broken link or something hard to read on srolidownload.local.
+name: Documentation problem
+description: A mistake, a broken link or something hard to read in the SRoli Download documentation.
 labels: [website]
 body:
   - type: input
     id: page
     attributes:
       label: Page
-      placeholder: https://merchbysroli-tech.github.io/sroli-download/download.html
+      placeholder: https://github.com/merchbysroli-tech/SRoli-Download/blob/main/README.md
     validations:
       required: true
   - type: textarea

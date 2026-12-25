@@ -73,7 +73,7 @@ take = "@menu:menu:3"
 crop = [145, 28, 230, 300]
 marks = [{ at = "Dark Mode support", side = "right" }, { at = "Always dark", side = "right" }]
 alt = "The View menu open, with Dark Mode support and Always dark"
-caption = "1 Dark Mode support follows the system; 2 Always dark keeps MDM dark."
+caption = "1 Dark Mode support follows the system; 2 Always dark keeps SRoli Download dark."
 
 [[shot]]
 id = "view-theme"
@@ -168,14 +168,6 @@ alt = "Link grabber listing the links of a page in packages, with their names, s
 caption = "Link grabber: untick what you don't want, then Add to queue."
 
 # ---- Browser integration ------------------------------------------------------------------------
-
-[[shot]]
-id = "browser-offer"
-page = "browser-integration.md"
-under = "Set it up"
-take = "extension"
-alt = "Add SRoli Download to your browser: each browser found, with a button to its store page"
-caption = "MDM's own window opens each browser's store page for you."
 
 [[shot]]
 id = "catch-file-info"
@@ -1553,15 +1545,6 @@ take = "options:connection"
 ring = ["Edit:Retries when a download fails:"]
 alt = "Options, Connection, with Retries when a download fails ringed"
 caption = "Retries when a download fails: how many times it starts again by itself."
-
-[[shot]]
-id = "howto-update"
-page = "guide-update-mdm.md"
-under = "Steps"
-take = "updates"
-ring = ["Check for updates at every start"]
-alt = "Check for updates, here up to date, with Check for updates at every start ringed"
-caption = "Up to date here; when a newer version is out, this window shows Update now."
 
 [[shot]]
 id = "howto-settings-export"

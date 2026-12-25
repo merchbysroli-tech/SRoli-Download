@@ -1,72 +1,101 @@
-<div align="center">
-  <img src="docs/images/logo.png" alt="SRoli Download logo" width="112">
-  <h1>SRoli Download</h1>
-  <p>A download manager for files, torrents, and browser links.</p>
-  <p>
-    <a href="#download"><strong>Download</strong></a> ·
-    <a href="#features">Features</a> ·
-    <a href="#getting-started">Getting started</a> ·
-    <a href="#build-from-source">Build from source</a>
-  </p>
-</div>
+<p align="center">
+  <img src="docs/images/sroli-banner.webp" width="100%" alt="SRoli Download for Windows, macOS and Linux">
+</p>
+
+<p align="center">
+  Manage direct links, browser downloads and torrents in <strong>SRoli Download</strong>.<br>
+  Resume files, limit bandwidth and schedule queues.
+</p>
+
+<p align="center">
+  <a href="#download"><strong>Download</strong></a> &nbsp;·&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+  <a href="docs/README.md">User guide</a> &nbsp;·&nbsp;
+  <a href="#build-from-source">Build</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/sroli-download-desktop-dark.webp">
+  <img width="100%" src="docs/images/sroli-download-desktop.webp" alt="SRoli Download on Linux with six finished downloads and three active transfers showing speeds and time remaining">
+</picture>
 
 ## Download
 
-Open [SRoli Download releases](https://github.com/merchbysroli-tech/sroli-download/releases)
-and expand **Assets**. Choose the package for your computer.
+Open [**SRoli Download Preview**](https://github.com/merchbysroli-tech/SRoli-Download/releases) and expand **Assets**.
+The 0.6.1 draft requires write access. Package names start with `SRoliDownload-0.6.1-`.
 
-| Platform | File |
+| System | Package and installation |
 | --- | --- |
-| Windows x64 | `SRoliDownload-0.6.1-setup.exe` or `SRoliDownload-0.6.1-portable.zip` |
-| Mac with Apple Silicon (M-series) | `SRoliDownload-0.6.1-macos-arm64.dmg` |
-| Mac with Intel | `SRoliDownload-0.6.1-macos-x86_64.dmg` |
-| Linux x86-64 | Build from source or run the Linux preview workflow. |
+| Windows x64 | Run the [installer](docs/getting-started.md#install-with-the-setup) ending in `setup.exe`, or extract the [portable ZIP](docs/getting-started.md#use-a-zip-copy). |
+| Mac · Apple silicon | Open `macos-arm64.dmg` and drag the app to Applications. |
+| Mac · Intel | Open `macos-x86_64.dmg` and drag the app to Applications. |
+| Linux x64 | [Build locally](#build-from-source) or [run the workflow](https://github.com/merchbysroli-tech/SRoli-Download/actions/workflows/preview.yml) with **linux** selected. |
 
-The Windows and macOS downloads are preview builds. The Windows installer is unsigned. The Mac
-app is ad-hoc signed and awaits Apple notarization. Android packaging is available as a separate
-[build workflow](.github/workflows/android-release.yml).
-
-## Features
-
-![SRoli Download 0.6.1 on Linux showing four completed sample downloads](docs/images/sroli-download-desktop.webp)
-
-- **Downloads with resume.** Pause a transfer and continue from the saved part when the server
-  supports resuming. See the speed, size, and estimated time remaining in the download list.
-- **Queues and limits.** Group downloads, schedule a queue, or limit its bandwidth while you work.
-- **Torrents and magnet links.** Choose which files to download and manage them alongside ordinary
-  web downloads.
-- **Browser integration.** Hand browser downloads to the desktop app using the bundled Chromium
-  extension.
-- **Media and automation.** Use the media tools with supported links, or control transfers from
-  the [command line](docs/command-line.md).
+Before installing, compare your file with the [SHA-256 checksums](docs/getting-started.md#verify-your-download) in Assets.
+The Windows builds are unsigned. The Mac builds use ad hoc signatures and have not been notarized by Apple.
 
 ## Getting started
 
-1. **Windows** — run the setup file, or extract the portable ZIP and open `srolidownload.exe`.
-   **Mac** — open the disk image and drag **SRoli Download** into Applications.
-2. Open **Add URL**, paste a download link, and choose where to save the file.
-3. Use **Downloads** to pause or resume a transfer. Use **Scheduler** when you want a queue to run
-   at a particular time.
+1. Copy a direct link to a file and choose **Add URL** in SRoli Download.
+2. Check the address, click **OK** and choose a destination folder.
+3. Choose **Start Download** to begin now or **Download Later** to add the file to a queue.
 
-See the [user guide](docs/README.md) for browser setup, queues, troubleshooting, and automation.
+To send links straight from your browser, follow the [extension setup guide](docs/browser-integration.md#set-it-up).
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots.md#transfer-progress"><picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/sroli-progress-dark.webp">
+        <img src="docs/images/sroli-progress.webp" width="100%" alt="Transfer progress showing the speed, time remaining and progress of each connection">
+      </picture></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots.md#scheduler"><picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/sroli-scheduler-dark.webp">
+        <img src="docs/images/sroli-scheduler.webp" width="100%" alt="Scheduler with start and stop times for the main download queue">
+      </picture></a>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Transfer progress</strong><br>Check whether a file can resume before you pause it.</td>
+    <td><strong>Scheduler</strong><br>Choose when a queue starts and stops.</td>
+  </tr>
+</table>
+
+[View all four screens in light and dark mode →](docs/screenshots.md)
+
+## Features
+
+- **[Resume a download](docs/guide-resume-broken-download.md)** from the saved portion when the server supports it.
+- **[Schedule a queue](docs/queues-and-scheduler.md)** to run overnight or limit how many downloads run at once.
+- **[Control bandwidth](docs/connections-and-speed.md)** to leave room for calls and streaming.
+- **[Open torrents and magnet links](docs/torrents.md)** and choose which files to keep.
+- **[Automate transfers](docs/command-line.md)** with the command line or the local API.
 
 ## Build from source
 
-Use Rust 1.98 or later, a C/C++ toolchain, CMake, and libclang.
+Install Rust 1.98 or newer, a C/C++ toolchain, CMake and libclang.
+On Windows, use the MSVC toolchain and install NASM. See the [desktop build workflow](.github/workflows/preview.yml) for platform dependencies.
 
 ```sh
+git clone https://github.com/merchbysroli-tech/SRoli-Download.git
+cd SRoli-Download
 cargo build --locked --release -p mdm-app -p mdm-cli -p mdm-nmhost -p mdm-mcp
 ```
 
-Run `target/release/srolidownload` on macOS or Linux, or `target/release/srolidownload.exe` on
-Windows. The [desktop preview workflow](.github/workflows/preview.yml) packages the platform
-builds. See the [Android build guide](android/README.md) for the SDK and NDK setup.
+Run `target/release/srolidownload` on macOS or Linux, or `target/release/srolidownload.exe` on Windows.
+For Android, follow the [separate build guide](android/README.md).
 
-## Feedback and licence
+## Repository guide
 
-[Open an issue](https://github.com/merchbysroli-tech/SRoli-Download/issues/new/choose) with your SRoli
-version, operating system, and steps to reproduce the problem. For vulnerabilities, see
-[Security reports](SECURITY.md).
+| Area | Start here |
+| --- | --- |
+| Desktop | [Interface](crates/app/) · [Download engine](crates/engine/) · [Command line](crates/cli/) |
+| Integrations | [Browser extension](extension/) · [Native helper](crates/nmhost/) · [Android](android/) |
+| Documentation | [User guide](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Release process](RELEASING.md) |
+| Support | [Troubleshooting](docs/troubleshooting.md) · [Report a bug](https://github.com/merchbysroli-tech/SRoli-Download/issues/new/choose) · [Security](SECURITY.md) |
 
-SRoli Download is licensed under GNU GPL v3 or later. See [LICENSE](LICENSE) and
-[ATTRIBUTION.md](ATTRIBUTION.md) for copyright and third-party notices.
+Licensed under [GNU GPL v3 or later](LICENSE). See [attribution and third-party notices](ATTRIBUTION.md).
