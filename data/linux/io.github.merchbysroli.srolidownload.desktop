@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SRoli Download
+Comment=Download manager
+Exec=srolidownload %U
+Icon=io.github.merchbysroli.srolidownload
+Terminal=false
+Categories=Network;FileTransfer;
+StartupWMClass=srolidownload
+MimeType=x-scheme-handler/magnet;application/x-bittorrent;
+Keywords=mdm;download manager;downloader;torrent;

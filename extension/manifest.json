@@ -1,0 +1,64 @@
+{
+    "manifest_version": 3,
+    "default_locale": "en",
+    "name": "__MSG_name__",
+    "version": "0.0.0",
+    "description": "__MSG_description__",
+    "homepage_url": "https://merchbysroli-tech.github.io/sroli-download/",
+    "minimum_chrome_version": "109",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvNjRG8x+To+u/4/Xss2Pod2ZB2qMkQU0xHifyvrEAWVBxvXIXRvahb4KvDL6RisbTB94PhtH7HpKpDKSMhecSe/UaTlPAj/CNp7aCXJT7ZHABTNwsLBPqN/3Vod1/u//auwdo99eSbdGViKPNIuazliz1ZPMfeb4iJeBFvLeyEQ/Ovy42OFw1E0u+o1HFMAjjxVgKZNWuw9s2ry5LiEmC/JM8jqHZBp7RgaaprmmQp1squf34eY1Kvc7FOA5+XeHBIyOAYZiYXciWn/Hsd2l9ZqpU7veDKyTP+Xap/vr2EnD+Hmm9Y+UheNZ0Mll8EgvIZ1zjVACpY4liAXSTwN1RQIDAQAB",
+    "permissions": [
+        "downloads",
+        "contextMenus",
+        "nativeMessaging",
+        "cookies",
+        "storage",
+        "webRequest",
+        "scripting",
+        "declarativeNetRequestWithHostAccess",
+        "proxy"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "__MSG_name__",
+        "default_icon": {
+            "16": "icons/icon-16.png",
+            "32": "icons/icon-32.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "video.js"
+            ],
+            "all_frames": true,
+            "match_about_blank": true,
+            "run_at": "document_start"
+        },
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "page.js"
+            ],
+            "all_frames": true,
+            "run_at": "document_start"
+        }
+    ],
+    "icons": {
+        "16": "icons/icon-16.png",
+        "32": "icons/icon-32.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png"
+    }
+}

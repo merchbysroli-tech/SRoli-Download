@@ -1,0 +1,75 @@
+name: SRoli Download desktop preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x64
+            suffix: ''
+          - runner: windows-2025
+            platform: windows-x64
+            suffix: .exe
+          - runner: macos-15
+            platform: macos-arm64
+            suffix: ''
+    runs-on: ${{ matrix.runner }}
+    env:
+      SROLI_EXE_SUFFIX: ${{ matrix.suffix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Linux build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake libclang-dev libxkbcommon-dev libwayland-dev
+      - name: Install Windows build tools
+        if: runner.os == 'Windows'
+        run: choco install nasm --yes --no-progress
+      - name: Build desktop preview
+        run: cargo build --locked --release -p mdm-app -p mdm-cli -p mdm-nmhost -p mdm-mcp
+      - name: Test a local download
+        if: runner.os != 'macOS'
+        run: python tools/installer/smoke.py target/release x64
+      - name: Check the macOS preview executable
+        if: runner.os == 'macOS'
+        run: target/release/srolidownload-mcp --version
+      - name: Package browser extensions
+        shell: pwsh
+        run: ./tools/extension/pack.ps1
+      - name: Collect preview files and checksums
+        shell: bash
+        run: |
+          mkdir -p preview
+          for program in srolidownload srolidownload-cli srolidownload-nmhost srolidownload-mcp; do
+            cp "target/release/${program}${SROLI_EXE_SUFFIX}" preview/
+          done
+          cp target/extension/mdm-chromium.zip preview/SRoliDownload-chromium.zip
+          cp target/extension/mdm-firefox.xpi preview/SRoliDownload-firefox-unsigned.xpi
+          cp LICENSE ATTRIBUTION.md preview/
+          python - <<'PY'
+          from hashlib import file_digest
+          from pathlib import Path
+
+          folder = Path("preview")
+          entries = []
+          for path in sorted(folder.iterdir()):
+              with path.open("rb") as source:
+                  entries.append(f"{file_digest(source, 'sha256').hexdigest()}  {path.name}")
+          (folder / "SHA256SUMS.txt").write_text("\n".join(entries) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: SRoliDownload-preview-${{ matrix.platform }}
+          path: preview/
+          if-no-files-found: error
