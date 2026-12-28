@@ -1,0 +1,123 @@
+name: Publish SRoli Download for Windows
+
+on:
+  push:
+    branches: [main]
+    paths: [Cargo.toml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sroli-windows-release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'merchbysroli-tech/SRoli-Download' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SROLI_RELEASE_PUBLIC_KEY: ${{ vars.SROLI_RELEASE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the version and release configuration
+        id: version
+        run: |
+          set -euo pipefail
+          version=$(python3 tools/release/version.py get)
+          python3 tools/release/version.py check --tag "v$version"
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')
+          latest=$(printf '%s\n' "$tags" | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' | sort -V | tail -n 1)
+          if [[ -n "$latest" && $(printf '%s\n' "$latest" "v$version" | sort -V | tail -n 1) == "$latest" ]]; then
+            echo "Version $version has already been released or superseded."
+            exit 0
+          fi
+          if [[ -z "$SROLI_RELEASE_PUBLIC_KEY" ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+              echo "::notice::Configure the release key using RELEASING.md, then run this workflow from Actions."
+              exit 0
+            fi
+            echo "::error::Configure the SRoli release key using RELEASING.md before publishing."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.version != ''
+    uses: ./.github/workflows/preview.yml
+    with:
+      platforms: windows
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: SRoliDownload-preview-windows-x64
+          path: packages
+      - name: Sign and verify the Windows packages
+        env:
+          SROLI_RELEASE_PRIVATE_KEY: ${{ secrets.SROLI_RELEASE_PRIVATE_KEY }}
+          SROLI_RELEASE_PUBLIC_KEY: ${{ vars.SROLI_RELEASE_PUBLIC_KEY }}
+        working-directory: packages
+        run: |
+          set -euo pipefail
+          if [[ -z "$SROLI_RELEASE_PRIVATE_KEY" || -z "$SROLI_RELEASE_PUBLIC_KEY" ]]; then
+            echo "::error::Both the private signing secret and public verification key are required."
+            exit 1
+          fi
+          files=("SRoliDownload-$VERSION-setup.exe"
+                 "SRoliDownload-$VERSION-portable.zip"
+                 "SRoliDownload-$VERSION-x64.zip")
+          sha256sum --check --strict SHA256SUMS.txt
+          sha256sum -- "${files[@]}" > SHA256SUMS.txt
+
+          signing_home=$(mktemp -d)
+          verification_home=$(mktemp -d)
+          trap 'gpgconf --homedir "$signing_home" --kill gpg-agent || true; rm -r -- "$signing_home" "$verification_home"' EXIT
+          printf '%s\n' "$SROLI_RELEASE_PUBLIC_KEY" |
+            gpg --homedir "$verification_home" --batch --import
+          fingerprints=$(gpg --homedir "$verification_home" --batch --with-colons --list-keys |
+            awk -F: '$1 == "pub" { primary=1; next } $1 == "fpr" && primary { print $10; primary=0 }')
+          if [[ ! "$fingerprints" =~ ^[0-9A-F]{40}$ ]]; then
+            echo "::error::The verification key must contain exactly one OpenPGP primary key."
+            exit 1
+          fi
+          printf '%s\n' "$SROLI_RELEASE_PRIVATE_KEY" |
+            gpg --homedir "$signing_home" --batch --import
+          unset SROLI_RELEASE_PRIVATE_KEY
+          gpg --homedir "$signing_home" --batch --pinentry-mode loopback --passphrase '' \
+            --local-user "$fingerprints" --digest-algo SHA256 \
+            --output SHA256SUMS.txt.sig --detach-sign SHA256SUMS.txt
+          gpg --homedir "$verification_home" --batch --verify SHA256SUMS.txt.sig SHA256SUMS.txt
+      - name: Publish the verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: packages
+        run: |
+          set -euo pipefail
+          ref="refs/tags/v$VERSION"
+          tag_refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$VERSION")
+          existing=$(jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha' <<< "$tag_refs")
+          if [[ -n "$existing" && "$existing" != "$GITHUB_SHA" ]]; then
+            echo "::error::The release tag already points to a different object."
+            exit 1
+          fi
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --latest --title "SRoli Download $VERSION" \
+            --notes "Windows x64 installer and ZIP packages. Existing builds with the SRoli release key can use Help → Check for updates. The checksum list carries the SRoli update signature." \
+            "SRoliDownload-$VERSION-setup.exe" "SRoliDownload-$VERSION-portable.zip" \
+            "SRoliDownload-$VERSION-x64.zip" SHA256SUMS.txt SHA256SUMS.txt.sig

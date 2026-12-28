@@ -21,8 +21,8 @@
 
 ## Download
 
-Open [**SRoli Download Preview**](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1) and expand **Assets**.
-Package names start with `SRoliDownload-0.6.1-`.
+Open [**Releases**](https://github.com/merchbysroli-tech/sroli-download/releases) and expand **Assets**.
+The [0.6.1 preview](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1) includes both Mac disk images.
 
 | System | Package and installation |
 | --- | --- |
@@ -32,7 +32,8 @@ Package names start with `SRoliDownload-0.6.1-`.
 | Linux x64 | [Build locally](#build-from-source) or [run the workflow](https://github.com/merchbysroli-tech/SRoli-Download/actions/workflows/preview.yml) with **linux** selected. |
 
 Before installing, compare your file with the [SHA-256 checksums](docs/getting-started.md#verify-your-download) in Assets.
-The Windows builds are unsigned. The Mac builds use ad hoc signatures and have not been notarized by Apple.
+Windows setup files have no Authenticode signature. The Mac builds use ad hoc signatures and have not been notarized by Apple.
+See [updates from inside the Windows app](docs/guide-update-mdm.md#update-from-the-app-on-windows).
 
 ## Getting started
 

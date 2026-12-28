@@ -20,8 +20,37 @@ requires the project's Windows code-signing identity and Apple Developer ID and 
 See the [Android release instructions](android/RELEASING.md) for the APK and AAB packaging workflow
 and signing steps.
 
-## In-app updates
+## Windows releases and in-app updates
 
-The desktop updater verifies the checksums with SRoli Download’s embedded release public key. Build
-with `SROLI_RELEASE_PUBLIC_KEY` and sign the release checksum list with the matching signing
-identity before offering automatic installation. Preview updates can be installed manually.
+Windows x64 releases are built when a newer version in `Cargo.toml` reaches `main`. The workflow
+runs the Windows download smoke test, signs the checksum list, and publishes the installer and ZIPs
+as a GitHub Release. The app checks public releases under **Help → Check for updates**.
+
+### Configure signing once
+
+Install [GitHub CLI](https://cli.github.com/) and [GnuPG](https://gnupg.org/download/). On Windows, run
+these commands in Git Bash from the checkout, using the repository owner's GitHub account.
+
+```sh
+gh auth login
+bash tools/release/setup-windows-key.sh
+```
+
+The script provisions the signing key as the `SROLI_RELEASE_PRIVATE_KEY` Actions secret and the
+matching verification key as the `SROLI_RELEASE_PUBLIC_KEY` Actions variable. Keep a secure backup
+of the original key in your GPG keyring. Installed apps trust the public half of this key, so use
+the same key for subsequent releases. If the setup stops after it prints the key's fingerprint,
+pass that fingerprint to the script on retry.
+
+### Publish an update
+
+1. Increase the version with `python tools/release/version.py set 0.6.2` (use the next version
+   for each release). Commit `Cargo.toml` and `Cargo.lock` with the intended changes and push to `main`.
+2. Open [Publish SRoli Download for Windows](https://github.com/merchbysroli-tech/SRoli-Download/actions/workflows/windows-release.yml)
+   to see the result. You can run it manually from `main` after configuring the keys or to retry.
+3. Install the first signed build over 0.6.1 once to add the verification key to your PC. After
+   that, use **Help → Check for updates → Update now**. For an unpacked Chromium extension,
+   use **Reload** in the browser once the installer has updated the extension files.
+
+`SHA256SUMS.txt.sig` authenticates the update inside SRoli Download. Windows Authenticode
+signing of the installer itself is separate.

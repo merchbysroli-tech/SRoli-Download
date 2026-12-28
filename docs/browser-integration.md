@@ -25,7 +25,7 @@ If the site asks for an interactive check, finish the download in your browser.
 
 ## Set it up
 
-On Windows, download `SRoliDownload-0.6.1-setup.exe` from the [v0.6.1 release](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1).
+On Windows, download the Windows x64 installer ending in `setup.exe` from [Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases).
 Run setup with **Set up browser integration** selected. This registers the helper that connects your
 browser to the app. Start SRoli Download once after setup.
 

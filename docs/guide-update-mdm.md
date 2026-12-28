@@ -10,10 +10,14 @@
 4. Close SRoli Download, then install or replace the application. For a portable copy, keep its
    `data` folder.
 
-## Manual preview updates
+## Update from the app on Windows
 
-Automatic installation requires a release whose checksums are signed with SRoli Download’s
-configured release key. Preview builds use manual installation.
+Install the first Windows x64 release built with automatic updates using the steps above. Then
+choose **Help → Check for updates → Update now**. SRoli Download verifies the signature and
+checksum, runs the installer in place, and opens again when it finishes.
+
+If you loaded the Chromium extension unpacked, open the browser's Extensions page and click
+**Reload** after the installer has updated the files.
 
 ## Which version do I have?
 

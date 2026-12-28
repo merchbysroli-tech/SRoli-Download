@@ -3,6 +3,7 @@
 SRoli Download preview builds use the branding and independent release configuration documented in [README.md](README.md).
 
 - ✅ [Desktop gallery](docs/screenshots.md) with light and dark screenshots and [preview installation instructions](docs/getting-started.md#verify-your-download).
+- ✅ [Windows release workflow](RELEASING.md#windows-releases-and-in-app-updates) for updates from GitHub Releases.
 
 The entries below record the upstream development history.
 

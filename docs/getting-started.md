@@ -7,9 +7,9 @@ or [build for Linux](#on-linux). The [screenshot gallery](screenshots.md) shows 
 
 ## Choose a download
 
-Open [SRoli Download Preview](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1)
-and expand **Assets**.
-For the current preview, replace `<version>` below with `0.6.1`.
+Open [Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases) and expand **Assets**.
+Replace `<version>` below with the version shown there. For macOS, use the
+[0.6.1 preview](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1).
 
 | System | Package |
 | --- | --- |
@@ -22,13 +22,13 @@ For the current preview, replace `<version>` below with `0.6.1`.
 Save the checksum list from the same preview as your package. Open a terminal in the folder
 where you saved the files.
 
-**Windows PowerShell** · Choose the installer or use the name of your portable ZIP.
+**Windows PowerShell** · Replace the example filename with the installer or ZIP you downloaded.
 
 ```powershell
 Get-FileHash .\SRoliDownload-0.6.1-setup.exe -Algorithm SHA256
 ```
 
-Compare the result with the matching filename in `SHA256SUMS-windows.txt`.
+Compare the result with the matching filename in `SHA256SUMS.txt` (named `SHA256SUMS-windows.txt` for 0.6.1).
 
 **macOS Terminal** · For an Intel Mac, replace `arm64` with `x86_64`.
 
