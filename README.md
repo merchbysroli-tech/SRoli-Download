@@ -40,7 +40,8 @@ The Windows builds are unsigned. The Mac builds use ad hoc signatures and have n
 2. Check the address, click **OK** and choose a destination folder.
 3. Choose **Start Download** to begin now or **Download Later** to add the file to a queue.
 
-To send links straight from your browser, follow the [extension setup guide](docs/browser-integration.md#set-it-up).
+For browser downloads on Windows, use the installer with **Set up browser integration** selected.
+Then [load the bundled extension in your browser](docs/browser-integration.md#set-it-up).
 
 ## Screenshots
 

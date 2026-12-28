@@ -25,22 +25,33 @@ If the site asks for an interactive check, finish the download in your browser.
 
 ## Set it up
 
-Install SRoli Download from the [release page](https://github.com/merchbysroli-tech/SRoli-Download/releases)
-and start it once. For the Windows setup, leave **Set up browser integration** selected. The
-browser add-on talks to the native helper registered by the desktop app.
+On Windows, download `SRoliDownload-0.6.1-setup.exe` from the [v0.6.1 release](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1).
+Run setup with **Set up browser integration** selected. This registers the helper that connects your
+browser to the app. Start SRoli Download once after setup.
+
+The extension comes with the Windows installer. Load it from the installed app folder using the
+browser's developer tools.
 
 ### Firefox
 
-The preview includes an unsigned `mdm-firefox.xpi`. For a temporary test, open
-`about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on**. Select the
-bundled XPI. Firefox unloads it when the browser closes.
+Open `about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on**. In the installed
+app folder, select `extension\mdm-firefox.xpi`. Firefox unloads this unsigned add-on when it closes.
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
-Open your browser’s extensions manager. Enable **Developer mode**, choose **Load unpacked**,
-and select the bundled Chromium extension folder. On Windows the setup and portable ZIP
-include it under `extension/chromium`. The Mac app bundles it at
-`Contents/Resources/extension-chromium`. Pin **SRoli Download** to the toolbar to see its status.
+1. Open `chrome://extensions` in Chrome, `edge://extensions` in Edge or `brave://extensions` in Brave.
+2. Turn on **Developer mode** and choose **Load unpacked**.
+3. Select the `extension\chromium` folder inside the installed app. Choose the folder containing
+   `manifest.json`. On macOS, the folder inside `SRoli Download.app` is `Contents/Resources/extension-chromium`.
+4. Open the **SRoli Download** button in the browser toolbar. The popup should say
+   **Connected to SRoli Download**. If the browser keeps a download, check
+   **Options → General → Use advanced browser integration** in the desktop app.
+
+On Windows, the default folder for a personal installation is
+`%LOCALAPPDATA%\Programs\SRoli Download\extension\chromium`. For an all-users installation,
+check `C:\Program Files\SRoli Download\extension\chromium`. If you chose another location,
+find SRoli Download in Task Manager, choose **Open file location**, and open `extension\chromium`
+from there.
 
 ### Helium
 
@@ -52,16 +63,11 @@ toolbar popup.
 The Mac app includes a Safari extension. The preview’s extension is ad-hoc signed. Safari
 distribution with an Apple Developer ID and notarization is pending.
 
-### From the plain zip
+### Portable ZIP on Windows
 
-For a portable Windows build, open a command prompt in the folder containing
-`srolidownload-nmhost.exe` and run the registration command for your account.
-
-```
-srolidownload-nmhost.exe --register
-```
-
-This is for your Windows account only. `--unregister` undoes it. Then load the extension as above, from the ZIP's `extension/chromium` folder.
+The ZIP includes the extension files. While the app runs in [portable mode](portable.md), its
+helper does not register with browsers. For browser integration, run the installer and use the
+extension from the installed app folder. In the portable app, you can paste a link using **Add URL**.
 
 ## What it takes
 
