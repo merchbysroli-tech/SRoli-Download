@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: [Cargo.toml]
   workflow_dispatch:
+    inputs:
+      reuse_windows_and_intel_from:
+        description: Completed release run with verified Windows x64 and Mac Intel packages
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -15,10 +20,14 @@ concurrency:
 
 jobs:
   plan:
+    permissions:
+      actions: read
+      contents: read
     if: github.repository == 'merchbysroli-tech/SRoli-Download' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
+      reuse_run: ${{ steps.reuse.outputs.run }}
     env:
       GH_TOKEN: ${{ github.token }}
       SROLI_RELEASE_PUBLIC_KEY: ${{ vars.SROLI_RELEASE_PUBLIC_KEY }}
@@ -26,6 +35,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check the version and release configuration
         id: version
         run: |
@@ -48,18 +58,49 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Verify the earlier Windows and Mac Intel builds
+        id: reuse
+        if: steps.version.outputs.version != '' && inputs.reuse_windows_and_intel_from != ''
+        env:
+          REUSE_RUN: ${{ inputs.reuse_windows_and_intel_from }}
+        run: |
+          set -euo pipefail
+          [[ "$REUSE_RUN" =~ ^[0-9]+$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSE_RUN")
+          jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .status == "completed" and .head_branch == "main" and
+            .head_repository.full_name == $repo and .path == ".github/workflows/windows-release.yml"
+          ' <<< "$run" >/dev/null
+          source=$(jq -er .head_sha <<< "$run")
+          git merge-base --is-ancestor "$source" HEAD
+          git diff --exit-code "$source" HEAD -- . \
+            ':(exclude).github/workflows/preview.yml' ':(exclude).github/workflows/windows-release.yml'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSE_RUN/jobs?per_page=100" |
+            jq -e '
+              [.jobs[] | select(.conclusion == "success") | .name] as $passed |
+              any($passed[]; . == "build / windows") and
+              any($passed[]; startswith("build / macos (x86_64"))
+            ' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REUSE_RUN/artifacts?per_page=100" |
+            jq -e '
+              [.artifacts[] | select(.expired == false) | .name] as $assets |
+              ($assets | index("SRoliDownload-preview-windows-x64")) != null and
+              ($assets | index("SRoliDownload-preview-macos-x86_64")) != null
+            ' >/dev/null
+          echo "run=$REUSE_RUN" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
     if: needs.plan.outputs.version != ''
     uses: ./.github/workflows/preview.yml
     with:
-      platforms: windows-macos
+      platforms: ${{ needs.plan.outputs.reuse_run != '' && 'macos-arm64' || 'windows-macos' }}
 
   publish:
     needs: [plan, build]
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: write
     env:
       VERSION: ${{ needs.plan.outputs.version }}
@@ -68,6 +109,22 @@ jobs:
         with:
           pattern: SRoliDownload-preview-*
           path: artifacts
+      - name: Download the verified Windows packages
+        if: needs.plan.outputs.reuse_run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: SRoliDownload-preview-windows-x64
+          path: artifacts/SRoliDownload-preview-windows-x64
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.reuse_run }}
+      - name: Download the verified Mac Intel package
+        if: needs.plan.outputs.reuse_run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: SRoliDownload-preview-macos-x86_64
+          path: artifacts/SRoliDownload-preview-macos-x86_64
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.reuse_run }}
       - name: Verify and assemble the desktop packages
         run: |
           set -euo pipefail
