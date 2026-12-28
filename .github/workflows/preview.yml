@@ -71,13 +71,11 @@ jobs:
     if: inputs.platforms == 'windows-macos' || inputs.platforms == 'macos' || inputs.platforms == 'all'
     strategy:
       fail-fast: false
+      # The Intel pool runs both compile targets when Apple Silicon hosts are scarce.
+      max-parallel: 1
       matrix:
-        include:
-          - arch: arm64
-            runner: macos-26
-          - arch: x86_64
-            runner: macos-15-intel
-    runs-on: ${{ matrix.runner }}
+        arch: [arm64, x86_64]
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
