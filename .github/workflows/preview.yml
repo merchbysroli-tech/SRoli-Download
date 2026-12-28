@@ -106,13 +106,28 @@ jobs:
           manifest = Path(sys.argv[1]) / "Contents/Resources/extension-chromium/manifest.json"
           assert json.loads(manifest.read_text())["version"] == sys.argv[2]
           PY
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - name: Upload the verified Mac package
+        id: macos_packages
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: SRoliDownload-preview-macos-${{ matrix.arch }}
           path: |
             target/dist/SRoliDownload-*-macos-${{ matrix.arch }}.dmg
             target/dist/SHA256SUMS-macos.txt
           if-no-files-found: error
+          compression-level: 0
+      - name: Retry the Mac package upload
+        if: steps.macos_packages.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: SRoliDownload-preview-macos-${{ matrix.arch }}
+          path: |
+            target/dist/SRoliDownload-*-macos-${{ matrix.arch }}.dmg
+            target/dist/SHA256SUMS-macos.txt
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
 
   linux:
     if: inputs.platforms == 'linux' || inputs.platforms == 'all'
