@@ -563,11 +563,11 @@ Connection: close
 
     #[tokio::test]
     async fn a_release_signed_by_the_original_project_cannot_update_sroli() {
-        let zip = "SRoliDownload-9.9.9-x64.zip";
+        let zip = "MisterDownloadManager-9.9.9-x64.zip";
         let base = serve(vec![
             ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
             ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
-            (zip, zip),
+            (zip, "SRoliDownload-9.9.9-x64.zip"),
         ]);
         let assets = ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip]
             .into_iter()

@@ -368,8 +368,10 @@ mod tests {
     }
 
     const MDM: &str = "merchbysroli-tech/sroli-download";
-    const ZIP: &str = "SRoliDownload-9.9.9-x64.zip";
-    const SETUP: &str = "SRoliDownload-9.9.9-setup.exe";
+    // The signed test manifest retains its original filenames.
+    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
+    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
+    const ZIP_FIXTURE: &str = "SRoliDownload-9.9.9-x64.zip";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);
@@ -408,7 +410,7 @@ mod tests {
         let mdm_files: &[(&str, &str)] = &[
             ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
             ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
-            (ZIP, ZIP),
+            (ZIP, ZIP_FIXTURE),
             // Not what the signed list says it is.
             (SETUP, "mdm-SHA256SUMS.txt"),
         ];
@@ -443,20 +445,43 @@ mod tests {
                 format!("/gh/web/{MDM}/releases/latest"),
             ]
         );
-        // Downloaded and checked as Update now does: the signed list, then the file.
+        // Check the original fixture with its own key. SRoli's updater rejects that key.
+        let release_url = |name: &str| found.files.iter().find(|f| f.0 == name).unwrap().1.clone();
+        let client = crate::client(&net, &release_url("SHA256SUMS.txt")).unwrap();
+        let sums = crate::signed_list(
+            &client,
+            &release_url("SHA256SUMS.txt"),
+            &release_url("SHA256SUMS.txt.sig"),
+            crate::signed_by_mdm,
+        )
+        .await
+        .unwrap();
         let dir = tempfile::tempdir().unwrap();
-        let progress = crate::update::Progress::default();
-        let file = crate::update::fetch(&found.files, ZIP, dir.path(), &net, &progress)
-            .await
-            .unwrap();
+        let local = dir.path().join(ZIP);
+        crate::fetch_verified(
+            &release_url(ZIP),
+            &local,
+            crate::sum_for(&sums, ZIP).unwrap(),
+            &net,
+            None,
+        )
+        .await
+        .unwrap();
         let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("tests/fixtures")
-            .join(ZIP);
+            .join(ZIP_FIXTURE);
         assert_eq!(
-            std::fs::read(file).unwrap(),
+            std::fs::read(local).unwrap(),
             std::fs::read(fixture).unwrap()
         );
-        let wrong = crate::update::fetch(&found.files, SETUP, dir.path(), &net, &progress).await;
+        let wrong = crate::fetch_verified(
+            &release_url(SETUP),
+            &dir.path().join(SETUP),
+            crate::sum_for(&sums, SETUP).unwrap(),
+            &net,
+            None,
+        )
+        .await;
         assert!(matches!(wrong, Err(Error::BadChecksum)), "{wrong:?}");
         // yt-dlp's release from its pages: its real list, signed by its key.
         let ytdlp = latest_release(
