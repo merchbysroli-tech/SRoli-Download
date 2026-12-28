@@ -10,6 +10,10 @@ on:
         description: Completed release run with verified Windows x64 and Mac Intel packages
         type: string
         required: false
+      reuse_arm64_from:
+        description: Completed release run with a verified Apple Silicon package
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -28,6 +32,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       reuse_run: ${{ steps.reuse.outputs.run }}
+      arm64_run: ${{ steps.reuse_arm64.outputs.run }}
     env:
       GH_TOKEN: ${{ github.token }}
       SROLI_RELEASE_PUBLIC_KEY: ${{ vars.SROLI_RELEASE_PUBLIC_KEY }}
@@ -88,16 +93,42 @@ jobs:
               ($assets | index("SRoliDownload-preview-macos-x86_64")) != null
             ' >/dev/null
           echo "run=$REUSE_RUN" >> "$GITHUB_OUTPUT"
+      - name: Verify the earlier Apple Silicon build
+        id: reuse_arm64
+        if: steps.version.outputs.version != '' && inputs.reuse_arm64_from != ''
+        env:
+          ARM64_RUN: ${{ inputs.reuse_arm64_from }}
+          DESKTOP_RUN: ${{ steps.reuse.outputs.run }}
+        run: |
+          set -euo pipefail
+          [[ -n "$DESKTOP_RUN" && "$ARM64_RUN" =~ ^[0-9]+$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ARM64_RUN")
+          jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .status == "completed" and .head_branch == "main" and
+            .head_repository.full_name == $repo and .path == ".github/workflows/windows-release.yml"
+          ' <<< "$run" >/dev/null
+          source=$(jq -er .head_sha <<< "$run")
+          git merge-base --is-ancestor "$source" HEAD
+          git diff --exit-code "$source" HEAD -- . \
+            ':(exclude).github/workflows/preview.yml' ':(exclude).github/workflows/windows-release.yml'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ARM64_RUN/jobs?per_page=100" |
+            jq -e 'any(.jobs[]; .conclusion == "success" and (.name | startswith("build / macos (arm64")))' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ARM64_RUN/artifacts?per_page=100" |
+            jq -e 'any(.artifacts[]; .expired == false and .name == "SRoliDownload-preview-macos-arm64")' >/dev/null
+          echo "run=$ARM64_RUN" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
-    if: needs.plan.outputs.version != ''
+    if: needs.plan.outputs.version != '' && needs.plan.outputs.arm64_run == ''
     uses: ./.github/workflows/preview.yml
     with:
       platforms: ${{ needs.plan.outputs.reuse_run != '' && 'macos-arm64' || 'windows-macos' }}
 
   publish:
     needs: [plan, build]
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.version != '' &&
+      (needs.build.result == 'success' || (needs.build.result == 'skipped' && needs.plan.outputs.arm64_run != '')) }}
     runs-on: ubuntu-24.04
     permissions:
       actions: read
@@ -105,10 +136,26 @@ jobs:
     env:
       VERSION: ${{ needs.plan.outputs.version }}
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - name: Download the desktop build artifacts
+        if: needs.plan.outputs.reuse_run == ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: SRoliDownload-preview-*
           path: artifacts
+      - name: Download the new Apple Silicon package
+        if: needs.plan.outputs.reuse_run != '' && needs.plan.outputs.arm64_run == ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: SRoliDownload-preview-macos-arm64
+          path: artifacts/SRoliDownload-preview-macos-arm64
+      - name: Download the verified Apple Silicon package
+        if: needs.plan.outputs.arm64_run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: SRoliDownload-preview-macos-arm64
+          path: artifacts/SRoliDownload-preview-macos-arm64
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.arm64_run }}
       - name: Download the verified Windows packages
         if: needs.plan.outputs.reuse_run != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
