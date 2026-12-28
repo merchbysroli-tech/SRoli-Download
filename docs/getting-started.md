@@ -8,8 +8,7 @@ or [build for Linux](#on-linux). The [screenshot gallery](screenshots.md) shows 
 ## Choose a download
 
 Open [Releases](https://github.com/merchbysroli-tech/SRoli-Download/releases) and expand **Assets**.
-Replace `<version>` below with the version shown there. For macOS, use the
-[0.6.1 preview](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1).
+Replace `<version>` below with the version shown there.
 
 | System | Package |
 | --- | --- |
@@ -19,24 +18,24 @@ Replace `<version>` below with the version shown there. For macOS, use the
 
 ### Verify your download
 
-Save the checksum list from the same preview as your package. Open a terminal in the folder
+Save the checksum list from the same release as your package. Open a terminal in the folder
 where you saved the files.
 
 **Windows PowerShell** · Replace the example filename with the installer or ZIP you downloaded.
 
 ```powershell
-Get-FileHash .\SRoliDownload-0.6.1-setup.exe -Algorithm SHA256
+Get-FileHash .\SRoliDownload-0.7.1-setup.exe -Algorithm SHA256
 ```
 
 Compare the result with the matching filename in `SHA256SUMS.txt` (named `SHA256SUMS-windows.txt` for 0.6.1).
 
-**macOS Terminal** · For an Intel Mac, replace `arm64` with `x86_64`.
+**macOS Terminal** · Use your disk image’s filename. Intel filenames end in `macos-x86_64.dmg`.
 
 ```sh
-shasum -a 256 SRoliDownload-0.6.1-macos-arm64.dmg
+shasum -a 256 SRoliDownload-0.7.1-macos-arm64.dmg
 ```
 
-Compare the result with the matching filename in `SHA256SUMS-macos.txt`.
+Compare the result with the matching filename in `SHA256SUMS.txt` (named `SHA256SUMS-macos.txt` for 0.6.1).
 If the hashes differ, stop and download the files again. A match verifies that the package
 matches the checksum list. It does not verify the publisher's identity.
 
@@ -54,8 +53,8 @@ For an extracted preview, remove its application folder. The list and settings a
 ### On a Mac
 
 In **Apple menu → About This Mac**, check for **Chip** (Apple Silicon) or **Processor** (Intel).
-Open the matching disk image and drag **SRoli Download** into **Applications**. The preview is
-ad-hoc signed and awaits Apple notarization.
+Open the matching disk image and drag **SRoli Download** into **Applications**. The app uses an
+ad hoc signature and awaits Apple notarization.
 
 ## Install with the setup
 

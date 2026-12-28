@@ -22,7 +22,6 @@
 ## Download
 
 Open [**Releases**](https://github.com/merchbysroli-tech/sroli-download/releases) and expand **Assets**.
-The [0.6.1 preview](https://github.com/merchbysroli-tech/SRoli-Download/releases/tag/v0.6.1) includes both Mac disk images.
 
 | System | Package and installation |
 | --- | --- |
@@ -33,7 +32,7 @@ The [0.6.1 preview](https://github.com/merchbysroli-tech/SRoli-Download/releases
 
 Before installing, compare your file with the [SHA-256 checksums](docs/getting-started.md#verify-your-download) in Assets.
 Windows setup files have no Authenticode signature. The Mac builds use ad hoc signatures and have not been notarized by Apple.
-See [updates from inside the Windows app](docs/guide-update-mdm.md#update-from-the-app-on-windows).
+See [updates from inside the app](docs/guide-update-mdm.md#update-from-the-app).
 
 ## Getting started
 

@@ -6,18 +6,21 @@
 
 1. Check your version under **Help → About SRoli Download**.
 2. Open the [SRoli Download releases page](https://github.com/merchbysroli-tech/SRoli-Download/releases).
-3. Download the newer preview for your system and [verify the SHA-256 checksum](getting-started.md#verify-your-download).
+3. Download the newer release for your system and [verify the SHA-256 checksum](getting-started.md#verify-your-download).
 4. Close SRoli Download, then install or replace the application. For a portable copy, keep its
    `data` folder.
 
-## Update from the app on Windows
+## Update from the app
 
-Install the first Windows x64 release built with automatic updates using the steps above. Then
-choose **Help → Check for updates → Update now**. SRoli Download verifies the signature and
-checksum, runs the installer in place, and opens again when it finishes.
+Install a release with the SRoli verification key using the steps above. On Windows x64, the key
+is included from 0.6.2. On Apple Silicon and Intel Macs, it is included from 0.7.1.
+
+For subsequent releases, choose **Help → Check for updates → Update now**. SRoli Download
+verifies the signature and checksum, replaces the installed app, then opens it again.
+On macOS, the app must be installed in a folder where you can replace it.
 
 If you loaded the Chromium extension unpacked, open the browser's Extensions page and click
-**Reload** after the installer has updated the files.
+**Reload** after the package has updated the files.
 
 ## Which version do I have?
 

@@ -74,9 +74,7 @@ jobs:
       matrix:
         include:
           - arch: arm64
-            target: aarch64-apple-darwin
           - arch: x86_64
-            target: x86_64-apple-darwin
     runs-on: macos-15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -84,12 +82,30 @@ jobs:
           persist-credentials: false
       - name: Build the macOS disk image
         run: bash tools/installer/build-macos.sh --arch ${{ matrix.arch }}
-      - name: Check the executable architecture and disk image
+      - name: Check the packaged Mac app and extensions
+        env:
+          ARCH: ${{ matrix.arch }}
         run: |
-          lipo "target/${{ matrix.target }}/release/srolidownload" -verify_arch ${{ matrix.arch }}
-          for image in target/dist/*.dmg; do
-            hdiutil verify "$image"
-          done
+          set -euo pipefail
+          version=$(python3 tools/release/version.py get)
+          image="target/dist/SRoliDownload-$version-macos-$ARCH.dmg"
+          hdiutil verify "$image"
+          mount=$(mktemp -d)
+          trap 'hdiutil detach "$mount" >/dev/null 2>&1 || true; rmdir "$mount" || true' EXIT
+          hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$image"
+          app="$mount/SRoli Download.app"
+          lipo "$app/Contents/MacOS/srolidownload" -verify_arch "$ARCH"
+          codesign --verify --strict --deep "$app"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$(python3 tools/release/version.py get base)"
+          test -d "$app/Contents/PlugIns/SRoli Download.appex"
+          python3 - "$app" "$(python3 tools/release/version.py get addon)" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          manifest = Path(sys.argv[1]) / "Contents/Resources/extension-chromium/manifest.json"
+          assert json.loads(manifest.read_text())["version"] == sys.argv[2]
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: SRoliDownload-preview-macos-${{ matrix.arch }}

@@ -1,4 +1,4 @@
-name: Publish SRoli Download for Windows
+name: Publish SRoli Download for Windows and macOS
 
 on:
   push:
@@ -54,7 +54,7 @@ jobs:
     if: needs.plan.outputs.version != ''
     uses: ./.github/workflows/preview.yml
     with:
-      platforms: windows
+      platforms: windows-macos
 
   publish:
     needs: [plan, build]
@@ -66,9 +66,27 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: SRoliDownload-preview-windows-x64
-          path: packages
-      - name: Sign and verify the Windows packages
+          pattern: SRoliDownload-preview-*
+          path: artifacts
+      - name: Verify and assemble the desktop packages
+        run: |
+          set -euo pipefail
+          mkdir packages
+          windows="$PWD/artifacts/SRoliDownload-preview-windows-x64"
+          windows_files=("SRoliDownload-$VERSION-setup.exe"
+                         "SRoliDownload-$VERSION-portable.zip"
+                         "SRoliDownload-$VERSION-x64.zip")
+          (cd "$windows" && sha256sum --check --strict SHA256SUMS.txt)
+          for file in "${windows_files[@]}"; do
+            cp "$windows/$file" packages/
+          done
+          for arch in arm64 x86_64; do
+            macos="$PWD/artifacts/SRoliDownload-preview-macos-$arch"
+            (cd "$macos" && sha256sum --check --strict SHA256SUMS-macos.txt)
+            cp "$macos/SRoliDownload-$VERSION-macos-$arch.dmg" packages/
+          done
+          (cd packages && sha256sum -- SRoliDownload-"$VERSION"-* > SHA256SUMS.txt)
+      - name: Sign and verify the combined checksums
         env:
           SROLI_RELEASE_PRIVATE_KEY: ${{ secrets.SROLI_RELEASE_PRIVATE_KEY }}
           SROLI_RELEASE_PUBLIC_KEY: ${{ vars.SROLI_RELEASE_PUBLIC_KEY }}
@@ -79,11 +97,7 @@ jobs:
             echo "::error::Both the private signing secret and public verification key are required."
             exit 1
           fi
-          files=("SRoliDownload-$VERSION-setup.exe"
-                 "SRoliDownload-$VERSION-portable.zip"
-                 "SRoliDownload-$VERSION-x64.zip")
           sha256sum --check --strict SHA256SUMS.txt
-          sha256sum -- "${files[@]}" > SHA256SUMS.txt
 
           signing_home=$(mktemp -d)
           verification_home=$(mktemp -d)
@@ -118,6 +132,5 @@ jobs:
           fi
           gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --latest --title "SRoli Download $VERSION" \
-            --notes "Windows x64 installer and ZIP packages. Existing builds with the SRoli release key can use Help → Check for updates. The checksum list carries the SRoli update signature." \
-            "SRoliDownload-$VERSION-setup.exe" "SRoliDownload-$VERSION-portable.zip" \
-            "SRoliDownload-$VERSION-x64.zip" SHA256SUMS.txt SHA256SUMS.txt.sig
+            --notes "Windows x64 installer and ZIP packages, plus Apple Silicon and Intel macOS disk images. Existing builds with the SRoli release key can use Help → Check for updates. The macOS bundles use ad hoc signatures and await Apple notarization." \
+            SRoliDownload-"$VERSION"-* SHA256SUMS.txt SHA256SUMS.txt.sig

@@ -20,11 +20,12 @@ requires the project's Windows code-signing identity and Apple Developer ID and 
 See the [Android release instructions](android/RELEASING.md) for the APK and AAB packaging workflow
 and signing steps.
 
-## Windows releases and in-app updates
+## Desktop releases and in-app updates
 
-Windows x64 releases are built when a newer version in `Cargo.toml` reaches `main`. The workflow
-runs the Windows download smoke test, signs the checksum list, and publishes the installer and ZIPs
-as a GitHub Release. The app checks public releases under **Help → Check for updates**.
+When a newer version in `Cargo.toml` reaches `main`, GitHub Actions builds the Windows x64
+installer and ZIPs plus Apple Silicon and Intel Mac disk images. The workflow runs the Windows
+download smoke test and verifies both packaged Mac apps. It signs a single checksum list and
+publishes all files together. The app checks public releases under **Help → Check for updates**.
 
 ### Configure signing once
 
@@ -44,13 +45,13 @@ pass that fingerprint to the script on retry.
 
 ### Publish an update
 
-1. Increase the version with `python tools/release/version.py set 0.6.2` (use the next version
+1. Increase the version with `python tools/release/version.py set 0.7.2` (use the next version
    for each release). Commit `Cargo.toml` and `Cargo.lock` with the intended changes and push to `main`.
-2. Open [Publish SRoli Download for Windows](https://github.com/merchbysroli-tech/SRoli-Download/actions/workflows/windows-release.yml)
+2. Open [Publish SRoli Download for Windows and macOS](https://github.com/merchbysroli-tech/SRoli-Download/actions/workflows/windows-release.yml)
    to see the result. You can run it manually from `main` after configuring the keys or to retry.
-3. Install the first signed build over 0.6.1 once to add the verification key to your PC. After
-   that, use **Help → Check for updates → Update now**. For an unpacked Chromium extension,
-   use **Reload** in the browser once the installer has updated the extension files.
+3. Install a build with the verification key once. Windows x64 packages include it from 0.6.2
+   and Mac disk images from 0.7.1. Use **Help → Check for updates → Update now** for later releases.
+   For an unpacked Chromium extension, use **Reload** in the browser after the app updates.
 
-`SHA256SUMS.txt.sig` authenticates the update inside SRoli Download. Windows Authenticode
-signing of the installer itself is separate.
+`SHA256SUMS.txt.sig` authenticates the update inside SRoli Download. Windows Authenticode signing
+and Apple Developer ID signing and notarization are separate.
